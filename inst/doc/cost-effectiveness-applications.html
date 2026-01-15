@@ -1,0 +1,1457 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>Cost-Effectiveness Applications</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+<style type="text/css">
+code {
+white-space: pre;
+}
+.sourceCode {
+overflow: visible;
+}
+</style>
+<style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">Cost-Effectiveness Applications</h1>
+
+
+
+<div id="introduction" class="section level2">
+<h2>Introduction</h2>
+<p>This vignette outlines how to evaluate a cost-effectiveness model in
+a manner that allows for dynamic pricing and dynamic uptake. Let us
+consider in turn:</p>
+<ul>
+<li>the decision problem we are modeling through a cost-effectiveness
+analysis</li>
+<li>dynamic patient uptake</li>
+<li>dynamic pricing</li>
+</ul>
+</div>
+<div id="methods-and-assumptions" class="section level2">
+<h2>Methods and Assumptions</h2>
+<p>We wish to evaluate the cost-effectiveness, measured as incremental
+cost per QALY, of a new intervention compared to the standard of care
+(SoC). The model is a partitioned survival analysis typical in oncology
+with three health states: progression-free (PF), progressive disease
+(PD) and death, with additional assumptions as follows.</p>
+<div id="general-assumptions" class="section level3">
+<h3>General assumptions</h3>
+<ul>
+<li>The time horizon is 20 years, a timestep is 1 week, discounting is
+at 3% per year, with an effective date of calculation is
+2025-06-01.</li>
+<li>For SoC, progression-free survival (PFS) is modeled as an
+exponential distribution with mean of 50 weeks; overall survival (OS) in
+weeks is modelled according to a lognormal distribution with mean and
+standard deviation on the log scale as 4 and 1 respectively.</li>
+<li>The effect of the new intervention relative to the SoC is a hazard
+ratio of 0.5 on PFS and 0.6 on OS.</li>
+<li>Health utility is 0.8 in the PF state and 0.6 in the PD state.</li>
+<li>Drug acquisition costs are $400 and $1500 per week for SoC and the
+new intervention respectively, incurred throughout a patient’s time in
+the PF state (treat to progression).</li>
+<li>Drug administration costs are $50 and $75 per week on treatment for
+SoC and the new intervention respectively.</li>
+<li>Adverse events occur in 0.08% and 0.10% of SoC and new intervention
+patients per week respectively, while on treatment, at an average cost
+of $2000 per event.</li>
+<li>Disease management costs are $80 per week in PF and $20 per week in
+PD.</li>
+<li>Patients receive the treatment of interest (new or SoC) until
+progression. Subsequent treatment costs are $1200 and $300 per week per
+patient while in the PD state for SoC and new intervention patients
+respectively.</li>
+</ul>
+</div>
+<div id="dynamic-pricing" class="section level3">
+<h3>Dynamic pricing</h3>
+<p>Let us suppose the following assumptions concerning pricing:</p>
+<ul>
+<li>Costs are assumed to increases in line with general inflation (2.5%
+per year), except for effects on drug acquisition costs due to
+LoEs.</li>
+<li>The date of calculation is 2025-09-01.</li>
+<li>The LoE for the SoC is assumed to occur first, at 2028-01-01, after
+which there is anticipated to be a 70% reduction in prices over one
+year.</li>
+<li>The new intervention has an LoE occuring three years later, at
+2031-01-01, after which there would be a 50% reduction in prices over
+one year.</li>
+</ul>
+</div>
+<div id="dynamic-uptake" class="section level3">
+<h3>Dynamic uptake</h3>
+<p>Let us suppose the following assumptions concerning patient uptake.
+The aim here is to estimate the incidence of patients for whom the
+decision problem applies, i.e. the patients who would receive the new
+intervention, were it made available. This will be a function of, but
+not the same as, disease incidence or prevalence. We assume:</p>
+<ul>
+<li>Only newly incident patients with the cancer being modeled would be
+eligible for the new treatment. Existing/prevalent patients with the
+condition would not be eligible.</li>
+<li>The disease incidence is 1 patient per week.</li>
+<li>Among these patients, were the new intervention to be made
+available, uptake of the new intervention would be expected to rise
+linearly from 0% to 100% after 2 years.</li>
+</ul>
+<p>In this way, uptake would be gradually increasing with time,
+accounting for disease epidemiology and the share of patients who
+receive the new intervention.</p>
+</div>
+</div>
+<div id="implementation" class="section level2">
+<h2>Implementation</h2>
+<div id="set-up" class="section level3">
+<h3>Set-up</h3>
+<p>First we load the packages necessary for this vignette.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a><span class="fu">library</span>(lubridate)</span>
+<span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a><span class="fu">library</span>(flexsurv)</span>
+<span id="cb1-5"><a href="#cb1-5" tabindex="-1"></a><span class="fu">library</span>(heemod)</span>
+<span id="cb1-6"><a href="#cb1-6" tabindex="-1"></a><span class="fu">library</span>(tidyr)</span>
+<span id="cb1-7"><a href="#cb1-7" tabindex="-1"></a><span class="fu">library</span>(dynamicpv)</span></code></pre></div>
+<p>We code the time constants, time horizon, discount rates and
+inflation rates first.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a><span class="co"># Time constants</span></span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a>days_in_year <span class="ot">&lt;-</span> <span class="fl">365.25</span></span>
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a>days_in_week <span class="ot">&lt;-</span> <span class="dv">7</span></span>
+<span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a>cycle_years <span class="ot">&lt;-</span> days_in_week <span class="sc">/</span> days_in_year <span class="co"># Duration of a one week cycle in years</span></span>
+<span id="cb2-5"><a href="#cb2-5" tabindex="-1"></a></span>
+<span id="cb2-6"><a href="#cb2-6" tabindex="-1"></a><span class="co"># Time horizon (years) and number of cycles</span></span>
+<span id="cb2-7"><a href="#cb2-7" tabindex="-1"></a>thoz <span class="ot">&lt;-</span> <span class="dv">20</span></span>
+<span id="cb2-8"><a href="#cb2-8" tabindex="-1"></a>Ncycles <span class="ot">&lt;-</span> <span class="fu">ceiling</span>(thoz<span class="sc">/</span>cycle_years)</span>
+<span id="cb2-9"><a href="#cb2-9" tabindex="-1"></a></span>
+<span id="cb2-10"><a href="#cb2-10" tabindex="-1"></a><span class="co"># Real discounting</span></span>
+<span id="cb2-11"><a href="#cb2-11" tabindex="-1"></a>disc_year <span class="ot">&lt;-</span> <span class="fl">0.03</span> <span class="co"># Per year</span></span>
+<span id="cb2-12"><a href="#cb2-12" tabindex="-1"></a>disc_cycle <span class="ot">&lt;-</span> (<span class="dv">1</span><span class="sc">+</span>disc_year)<span class="sc">^</span>(cycle_years) <span class="sc">-</span> <span class="dv">1</span> <span class="co"># Per cycle</span></span>
+<span id="cb2-13"><a href="#cb2-13" tabindex="-1"></a></span>
+<span id="cb2-14"><a href="#cb2-14" tabindex="-1"></a><span class="co"># Price inflation</span></span>
+<span id="cb2-15"><a href="#cb2-15" tabindex="-1"></a>infl_year <span class="ot">&lt;-</span> <span class="fl">0.025</span> <span class="co"># Per year</span></span>
+<span id="cb2-16"><a href="#cb2-16" tabindex="-1"></a>infl_cycle <span class="ot">&lt;-</span> (<span class="dv">1</span><span class="sc">+</span>infl_year)<span class="sc">^</span>(cycle_years) <span class="sc">-</span> <span class="dv">1</span> <span class="co"># Per cycle</span></span>
+<span id="cb2-17"><a href="#cb2-17" tabindex="-1"></a></span>
+<span id="cb2-18"><a href="#cb2-18" tabindex="-1"></a><span class="co"># Nominal discounting</span></span>
+<span id="cb2-19"><a href="#cb2-19" tabindex="-1"></a>nomdisc_year <span class="ot">&lt;-</span> (<span class="dv">1</span><span class="sc">+</span>disc_year)<span class="sc">*</span>(<span class="dv">1</span><span class="sc">+</span>infl_year) <span class="sc">-</span> <span class="dv">1</span></span>
+<span id="cb2-20"><a href="#cb2-20" tabindex="-1"></a>nomdisc_cycle <span class="ot">&lt;-</span> (<span class="dv">1</span><span class="sc">+</span>nomdisc_year)<span class="sc">^</span>(cycle_years) <span class="sc">-</span> <span class="dv">1</span> <span class="co"># Per cycle</span></span></code></pre></div>
+</div>
+<div id="cost-effectiveness-model" class="section level3">
+<h3>Cost-effectiveness model</h3>
+<p>The cost-effectiveness model may then be coded in <a href="https://cran.r-project.org/package=heemod">heemod</a> as
+follows.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a><span class="co"># State names</span></span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a>state_names <span class="ot">=</span> <span class="fu">c</span>(</span>
+<span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a>  <span class="at">progression_free =</span> <span class="st">&quot;PF&quot;</span>,</span>
+<span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a>  <span class="at">progression =</span> <span class="st">&quot;PD&quot;</span>,</span>
+<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a>  <span class="at">death =</span> <span class="st">&quot;Death&quot;</span></span>
+<span id="cb3-6"><a href="#cb3-6" tabindex="-1"></a>  )</span>
+<span id="cb3-7"><a href="#cb3-7" tabindex="-1"></a></span>
+<span id="cb3-8"><a href="#cb3-8" tabindex="-1"></a><span class="co"># PFS distribution for SoC with Exp() distribution and mean of 50 weeks</span></span>
+<span id="cb3-9"><a href="#cb3-9" tabindex="-1"></a>surv_pfs_soc <span class="ot">&lt;-</span> heemod<span class="sc">::</span><span class="fu">define_surv_dist</span>(</span>
+<span id="cb3-10"><a href="#cb3-10" tabindex="-1"></a>  <span class="at">distribution =</span> <span class="st">&quot;exp&quot;</span>,</span>
+<span id="cb3-11"><a href="#cb3-11" tabindex="-1"></a>  <span class="at">rate =</span> <span class="dv">1</span><span class="sc">/</span><span class="dv">50</span></span>
+<span id="cb3-12"><a href="#cb3-12" tabindex="-1"></a>)</span>
+<span id="cb3-13"><a href="#cb3-13" tabindex="-1"></a></span>
+<span id="cb3-14"><a href="#cb3-14" tabindex="-1"></a><span class="co"># OS distribution for SoC with Lognorm() distribution, meanlog = 4.5, sdlog = 1</span></span>
+<span id="cb3-15"><a href="#cb3-15" tabindex="-1"></a><span class="co"># This implies a mean of exp(4 + 0.5 * 1^2) = exp(4.5) = 90 weeks</span></span>
+<span id="cb3-16"><a href="#cb3-16" tabindex="-1"></a>surv_os_soc <span class="ot">&lt;-</span> heemod<span class="sc">::</span><span class="fu">define_surv_dist</span>(</span>
+<span id="cb3-17"><a href="#cb3-17" tabindex="-1"></a>  <span class="at">distribution =</span> <span class="st">&quot;lnorm&quot;</span>,</span>
+<span id="cb3-18"><a href="#cb3-18" tabindex="-1"></a>  <span class="at">meanlog =</span> <span class="dv">4</span>,</span>
+<span id="cb3-19"><a href="#cb3-19" tabindex="-1"></a>  <span class="at">sdlog =</span> <span class="dv">1</span></span>
+<span id="cb3-20"><a href="#cb3-20" tabindex="-1"></a>)</span>
+<span id="cb3-21"><a href="#cb3-21" tabindex="-1"></a></span>
+<span id="cb3-22"><a href="#cb3-22" tabindex="-1"></a><span class="co"># PFS and OS distributions for new</span></span>
+<span id="cb3-23"><a href="#cb3-23" tabindex="-1"></a>surv_pfs_new <span class="ot">&lt;-</span> heemod<span class="sc">::</span><span class="fu">apply_hr</span>(surv_pfs_soc, <span class="at">hr=</span><span class="fl">0.5</span>)</span>
+<span id="cb3-24"><a href="#cb3-24" tabindex="-1"></a>surv_os_new <span class="ot">&lt;-</span> heemod<span class="sc">::</span><span class="fu">apply_hr</span>(surv_os_soc, <span class="at">hr=</span><span class="fl">0.6</span>)</span>
+<span id="cb3-25"><a href="#cb3-25" tabindex="-1"></a></span>
+<span id="cb3-26"><a href="#cb3-26" tabindex="-1"></a><span class="co"># Define partitioned survival model, soc</span></span>
+<span id="cb3-27"><a href="#cb3-27" tabindex="-1"></a>psm_soc <span class="ot">&lt;-</span> heemod<span class="sc">::</span><span class="fu">define_part_surv</span>(</span>
+<span id="cb3-28"><a href="#cb3-28" tabindex="-1"></a>  <span class="at">pfs =</span> surv_pfs_soc,</span>
+<span id="cb3-29"><a href="#cb3-29" tabindex="-1"></a>  <span class="at">os =</span> surv_os_soc,</span>
+<span id="cb3-30"><a href="#cb3-30" tabindex="-1"></a>  <span class="at">terminal_state =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb3-31"><a href="#cb3-31" tabindex="-1"></a>  <span class="at">state_names =</span> state_names</span>
+<span id="cb3-32"><a href="#cb3-32" tabindex="-1"></a>  )</span>
+<span id="cb3-33"><a href="#cb3-33" tabindex="-1"></a></span>
+<span id="cb3-34"><a href="#cb3-34" tabindex="-1"></a><span class="co"># Define partitioned survival model, soc</span></span>
+<span id="cb3-35"><a href="#cb3-35" tabindex="-1"></a>psm_new <span class="ot">&lt;-</span> heemod<span class="sc">::</span><span class="fu">define_part_surv</span>(</span>
+<span id="cb3-36"><a href="#cb3-36" tabindex="-1"></a>  <span class="at">pfs =</span> surv_pfs_new,</span>
+<span id="cb3-37"><a href="#cb3-37" tabindex="-1"></a>  <span class="at">os =</span> surv_os_new,</span>
+<span id="cb3-38"><a href="#cb3-38" tabindex="-1"></a>  <span class="at">terminal_state =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb3-39"><a href="#cb3-39" tabindex="-1"></a>  <span class="at">state_names =</span> state_names</span>
+<span id="cb3-40"><a href="#cb3-40" tabindex="-1"></a>  )</span>
+<span id="cb3-41"><a href="#cb3-41" tabindex="-1"></a></span>
+<span id="cb3-42"><a href="#cb3-42" tabindex="-1"></a><span class="co"># Parameters</span></span>
+<span id="cb3-43"><a href="#cb3-43" tabindex="-1"></a>params <span class="ot">&lt;-</span> heemod<span class="sc">::</span><span class="fu">define_parameters</span>(</span>
+<span id="cb3-44"><a href="#cb3-44" tabindex="-1"></a>  <span class="co"># Discount rate</span></span>
+<span id="cb3-45"><a href="#cb3-45" tabindex="-1"></a>  <span class="at">disc =</span> disc_cycle,</span>
+<span id="cb3-46"><a href="#cb3-46" tabindex="-1"></a>  <span class="co"># Disease management costs</span></span>
+<span id="cb3-47"><a href="#cb3-47" tabindex="-1"></a>  <span class="at">cman_pf =</span> <span class="dv">80</span>,</span>
+<span id="cb3-48"><a href="#cb3-48" tabindex="-1"></a>  <span class="at">cman_pd =</span> <span class="dv">20</span>,</span>
+<span id="cb3-49"><a href="#cb3-49" tabindex="-1"></a>  <span class="co"># Drug acquisition costs - the SoC regime only uses SoC drug, the New regime only uses New drug</span></span>
+<span id="cb3-50"><a href="#cb3-50" tabindex="-1"></a>  <span class="at">cdaq_soc =</span> <span class="fu">dispatch_strategy</span>(</span>
+<span id="cb3-51"><a href="#cb3-51" tabindex="-1"></a>    <span class="at">soc =</span> <span class="dv">400</span>,</span>
+<span id="cb3-52"><a href="#cb3-52" tabindex="-1"></a>    <span class="at">new =</span> <span class="dv">0</span></span>
+<span id="cb3-53"><a href="#cb3-53" tabindex="-1"></a>  ),</span>
+<span id="cb3-54"><a href="#cb3-54" tabindex="-1"></a>  <span class="at">cdaq_new =</span> <span class="fu">dispatch_strategy</span>(</span>
+<span id="cb3-55"><a href="#cb3-55" tabindex="-1"></a>    <span class="at">soc =</span> <span class="dv">0</span>,</span>
+<span id="cb3-56"><a href="#cb3-56" tabindex="-1"></a>    <span class="at">new =</span> <span class="dv">1500</span></span>
+<span id="cb3-57"><a href="#cb3-57" tabindex="-1"></a>  ),</span>
+<span id="cb3-58"><a href="#cb3-58" tabindex="-1"></a>  <span class="co"># Drug administration costs</span></span>
+<span id="cb3-59"><a href="#cb3-59" tabindex="-1"></a>  <span class="at">cadmin =</span> <span class="fu">dispatch_strategy</span>(</span>
+<span id="cb3-60"><a href="#cb3-60" tabindex="-1"></a>    <span class="at">soc =</span> <span class="dv">50</span>,</span>
+<span id="cb3-61"><a href="#cb3-61" tabindex="-1"></a>    <span class="at">new =</span> <span class="dv">75</span></span>
+<span id="cb3-62"><a href="#cb3-62" tabindex="-1"></a>  ),</span>
+<span id="cb3-63"><a href="#cb3-63" tabindex="-1"></a>  <span class="co"># Adverse event risks</span></span>
+<span id="cb3-64"><a href="#cb3-64" tabindex="-1"></a>  <span class="at">risk_ae =</span> <span class="fu">dispatch_strategy</span>(</span>
+<span id="cb3-65"><a href="#cb3-65" tabindex="-1"></a>    <span class="at">soc =</span> <span class="fl">0.08</span>,</span>
+<span id="cb3-66"><a href="#cb3-66" tabindex="-1"></a>    <span class="at">new =</span> <span class="fl">0.1</span></span>
+<span id="cb3-67"><a href="#cb3-67" tabindex="-1"></a>  ),</span>
+<span id="cb3-68"><a href="#cb3-68" tabindex="-1"></a>  <span class="co"># Adverse event average costs</span></span>
+<span id="cb3-69"><a href="#cb3-69" tabindex="-1"></a>  <span class="at">uc_ae =</span> <span class="dv">2000</span>,</span>
+<span id="cb3-70"><a href="#cb3-70" tabindex="-1"></a>  <span class="co"># Subsequent treatments</span></span>
+<span id="cb3-71"><a href="#cb3-71" tabindex="-1"></a>  <span class="at">csubs =</span> <span class="fu">dispatch_strategy</span>(</span>
+<span id="cb3-72"><a href="#cb3-72" tabindex="-1"></a>    <span class="at">soc =</span> <span class="dv">1200</span>,</span>
+<span id="cb3-73"><a href="#cb3-73" tabindex="-1"></a>    <span class="at">new =</span> <span class="dv">300</span></span>
+<span id="cb3-74"><a href="#cb3-74" tabindex="-1"></a>  ),</span>
+<span id="cb3-75"><a href="#cb3-75" tabindex="-1"></a>  <span class="co"># Health state utilities</span></span>
+<span id="cb3-76"><a href="#cb3-76" tabindex="-1"></a>  <span class="at">u_pf =</span> <span class="fl">0.8</span>,</span>
+<span id="cb3-77"><a href="#cb3-77" tabindex="-1"></a>  <span class="at">u_pd =</span> <span class="fl">0.6</span>,</span>
+<span id="cb3-78"><a href="#cb3-78" tabindex="-1"></a>)</span>
+<span id="cb3-79"><a href="#cb3-79" tabindex="-1"></a></span>
+<span id="cb3-80"><a href="#cb3-80" tabindex="-1"></a><span class="co"># Define PF states</span></span>
+<span id="cb3-81"><a href="#cb3-81" tabindex="-1"></a>state_PF <span class="ot">&lt;-</span> heemod<span class="sc">::</span><span class="fu">define_state</span>(</span>
+<span id="cb3-82"><a href="#cb3-82" tabindex="-1"></a>  <span class="co"># Costs for the state</span></span>
+<span id="cb3-83"><a href="#cb3-83" tabindex="-1"></a>  <span class="at">cost_daq_soc =</span> <span class="fu">discount</span>(cdaq_soc, disc_cycle),</span>
+<span id="cb3-84"><a href="#cb3-84" tabindex="-1"></a>  <span class="at">cost_daq_new =</span> <span class="fu">discount</span>(cdaq_new, disc_cycle),</span>
+<span id="cb3-85"><a href="#cb3-85" tabindex="-1"></a>  <span class="at">cost_dadmin =</span> <span class="fu">discount</span>(cadmin, disc_cycle),</span>
+<span id="cb3-86"><a href="#cb3-86" tabindex="-1"></a>  <span class="at">cost_dman =</span> <span class="fu">discount</span>(cman_pf, disc_cycle),  </span>
+<span id="cb3-87"><a href="#cb3-87" tabindex="-1"></a>  <span class="at">cost_ae =</span> risk_ae <span class="sc">*</span> uc_ae,</span>
+<span id="cb3-88"><a href="#cb3-88" tabindex="-1"></a>  <span class="at">cost_subs =</span> <span class="dv">0</span>,</span>
+<span id="cb3-89"><a href="#cb3-89" tabindex="-1"></a>  <span class="at">cost_total =</span> cost_daq_soc <span class="sc">+</span> cost_daq_new <span class="sc">+</span> cost_dadmin <span class="sc">+</span> cost_dman <span class="sc">+</span> cost_ae <span class="sc">+</span> cost_subs,</span>
+<span id="cb3-90"><a href="#cb3-90" tabindex="-1"></a>  <span class="co"># Health utility, QALYs and life years</span></span>
+<span id="cb3-91"><a href="#cb3-91" tabindex="-1"></a>  <span class="at">pf_year =</span> <span class="fu">discount</span>(cycle_years, disc_cycle),</span>
+<span id="cb3-92"><a href="#cb3-92" tabindex="-1"></a>  <span class="at">life_year =</span> <span class="fu">discount</span>(cycle_years, disc_cycle),</span>
+<span id="cb3-93"><a href="#cb3-93" tabindex="-1"></a>  <span class="at">qaly =</span> <span class="fu">discount</span>(cycle_years <span class="sc">*</span> u_pf, disc_cycle)</span>
+<span id="cb3-94"><a href="#cb3-94" tabindex="-1"></a>  )</span>
+<span id="cb3-95"><a href="#cb3-95" tabindex="-1"></a></span>
+<span id="cb3-96"><a href="#cb3-96" tabindex="-1"></a><span class="co"># Define PD states</span></span>
+<span id="cb3-97"><a href="#cb3-97" tabindex="-1"></a>state_PD <span class="ot">&lt;-</span> heemod<span class="sc">::</span><span class="fu">define_state</span>(</span>
+<span id="cb3-98"><a href="#cb3-98" tabindex="-1"></a>  <span class="co"># Costs for the state</span></span>
+<span id="cb3-99"><a href="#cb3-99" tabindex="-1"></a>  <span class="at">cost_daq_soc =</span> <span class="dv">0</span>,</span>
+<span id="cb3-100"><a href="#cb3-100" tabindex="-1"></a>  <span class="at">cost_daq_new =</span> <span class="dv">0</span>,</span>
+<span id="cb3-101"><a href="#cb3-101" tabindex="-1"></a>  <span class="at">cost_dadmin =</span> <span class="dv">0</span>,</span>
+<span id="cb3-102"><a href="#cb3-102" tabindex="-1"></a>  <span class="at">cost_dman =</span> <span class="fu">discount</span>(cman_pd, disc_cycle),  </span>
+<span id="cb3-103"><a href="#cb3-103" tabindex="-1"></a>  <span class="at">cost_ae =</span> <span class="dv">0</span>,</span>
+<span id="cb3-104"><a href="#cb3-104" tabindex="-1"></a>  <span class="at">cost_subs =</span> <span class="fu">discount</span>(csubs, disc_cycle),</span>
+<span id="cb3-105"><a href="#cb3-105" tabindex="-1"></a>  <span class="at">cost_total =</span> cost_daq_soc <span class="sc">+</span> cost_daq_new <span class="sc">+</span> cost_dadmin <span class="sc">+</span> cost_dman <span class="sc">+</span> cost_ae <span class="sc">+</span> cost_subs,</span>
+<span id="cb3-106"><a href="#cb3-106" tabindex="-1"></a>  <span class="co"># Health utility, QALYs and life years</span></span>
+<span id="cb3-107"><a href="#cb3-107" tabindex="-1"></a>  <span class="at">pf_year =</span> <span class="dv">0</span>,</span>
+<span id="cb3-108"><a href="#cb3-108" tabindex="-1"></a>  <span class="at">life_year =</span> heemod<span class="sc">::</span><span class="fu">discount</span>(cycle_years, disc_cycle),</span>
+<span id="cb3-109"><a href="#cb3-109" tabindex="-1"></a>  <span class="at">qaly =</span> heemod<span class="sc">::</span><span class="fu">discount</span>(cycle_years <span class="sc">*</span> u_pd, disc_cycle)</span>
+<span id="cb3-110"><a href="#cb3-110" tabindex="-1"></a>  )</span>
+<span id="cb3-111"><a href="#cb3-111" tabindex="-1"></a></span>
+<span id="cb3-112"><a href="#cb3-112" tabindex="-1"></a><span class="co"># Define Death state</span></span>
+<span id="cb3-113"><a href="#cb3-113" tabindex="-1"></a>state_Death <span class="ot">&lt;-</span> heemod<span class="sc">::</span><span class="fu">define_state</span>(</span>
+<span id="cb3-114"><a href="#cb3-114" tabindex="-1"></a>  <span class="co"># Costs are zero</span></span>
+<span id="cb3-115"><a href="#cb3-115" tabindex="-1"></a>  <span class="at">cost_daq_soc =</span> <span class="dv">0</span>,</span>
+<span id="cb3-116"><a href="#cb3-116" tabindex="-1"></a>  <span class="at">cost_daq_new =</span> <span class="dv">0</span>,</span>
+<span id="cb3-117"><a href="#cb3-117" tabindex="-1"></a>  <span class="at">cost_dadmin =</span> <span class="dv">0</span>,</span>
+<span id="cb3-118"><a href="#cb3-118" tabindex="-1"></a>  <span class="at">cost_dman =</span> <span class="dv">0</span>,</span>
+<span id="cb3-119"><a href="#cb3-119" tabindex="-1"></a>  <span class="at">cost_ae =</span> <span class="dv">0</span>,</span>
+<span id="cb3-120"><a href="#cb3-120" tabindex="-1"></a>  <span class="at">cost_subs =</span> <span class="dv">0</span>,</span>
+<span id="cb3-121"><a href="#cb3-121" tabindex="-1"></a>  <span class="at">cost_total =</span> cost_daq_soc <span class="sc">+</span> cost_daq_new <span class="sc">+</span> cost_dadmin <span class="sc">+</span> cost_dman <span class="sc">+</span> cost_ae <span class="sc">+</span> cost_subs,</span>
+<span id="cb3-122"><a href="#cb3-122" tabindex="-1"></a>  <span class="co"># Health outcomes are zero</span></span>
+<span id="cb3-123"><a href="#cb3-123" tabindex="-1"></a>  <span class="at">pf_year =</span> <span class="dv">0</span>,</span>
+<span id="cb3-124"><a href="#cb3-124" tabindex="-1"></a>  <span class="at">life_year =</span> <span class="dv">0</span>,</span>
+<span id="cb3-125"><a href="#cb3-125" tabindex="-1"></a>  <span class="at">qaly =</span> <span class="dv">0</span>,</span>
+<span id="cb3-126"><a href="#cb3-126" tabindex="-1"></a>)</span>
+<span id="cb3-127"><a href="#cb3-127" tabindex="-1"></a></span>
+<span id="cb3-128"><a href="#cb3-128" tabindex="-1"></a><span class="co"># Define strategy for SoC</span></span>
+<span id="cb3-129"><a href="#cb3-129" tabindex="-1"></a>strat_soc <span class="ot">&lt;-</span> heemod<span class="sc">::</span><span class="fu">define_strategy</span>(</span>
+<span id="cb3-130"><a href="#cb3-130" tabindex="-1"></a>    <span class="at">transition =</span> psm_soc,</span>
+<span id="cb3-131"><a href="#cb3-131" tabindex="-1"></a>    <span class="st">&quot;PF&quot;</span> <span class="ot">=</span> state_PF,</span>
+<span id="cb3-132"><a href="#cb3-132" tabindex="-1"></a>    <span class="st">&quot;PD&quot;</span> <span class="ot">=</span> state_PD,</span>
+<span id="cb3-133"><a href="#cb3-133" tabindex="-1"></a>    <span class="st">&quot;Death&quot;</span> <span class="ot">=</span> state_Death</span>
+<span id="cb3-134"><a href="#cb3-134" tabindex="-1"></a>  )</span>
+<span id="cb3-135"><a href="#cb3-135" tabindex="-1"></a></span>
+<span id="cb3-136"><a href="#cb3-136" tabindex="-1"></a><span class="co"># Define strategy for new</span></span>
+<span id="cb3-137"><a href="#cb3-137" tabindex="-1"></a>strat_new <span class="ot">&lt;-</span> heemod<span class="sc">::</span><span class="fu">define_strategy</span>(</span>
+<span id="cb3-138"><a href="#cb3-138" tabindex="-1"></a>  <span class="at">transition =</span> psm_new,</span>
+<span id="cb3-139"><a href="#cb3-139" tabindex="-1"></a>  <span class="st">&quot;PF&quot;</span> <span class="ot">=</span> state_PF,</span>
+<span id="cb3-140"><a href="#cb3-140" tabindex="-1"></a>  <span class="st">&quot;PD&quot;</span> <span class="ot">=</span> state_PD,</span>
+<span id="cb3-141"><a href="#cb3-141" tabindex="-1"></a>  <span class="st">&quot;Death&quot;</span> <span class="ot">=</span> state_Death</span>
+<span id="cb3-142"><a href="#cb3-142" tabindex="-1"></a>)</span>
+<span id="cb3-143"><a href="#cb3-143" tabindex="-1"></a></span>
+<span id="cb3-144"><a href="#cb3-144" tabindex="-1"></a><span class="co"># Create heemod model</span></span>
+<span id="cb3-145"><a href="#cb3-145" tabindex="-1"></a>heemodel <span class="ot">&lt;-</span> heemod<span class="sc">::</span><span class="fu">run_model</span>(</span>
+<span id="cb3-146"><a href="#cb3-146" tabindex="-1"></a>  <span class="at">soc =</span> strat_soc,</span>
+<span id="cb3-147"><a href="#cb3-147" tabindex="-1"></a>  <span class="at">new =</span> strat_new,</span>
+<span id="cb3-148"><a href="#cb3-148" tabindex="-1"></a>  <span class="at">parameters =</span> params,</span>
+<span id="cb3-149"><a href="#cb3-149" tabindex="-1"></a>  <span class="at">cycles =</span> Ncycles,</span>
+<span id="cb3-150"><a href="#cb3-150" tabindex="-1"></a>  <span class="at">cost =</span> cost_total,</span>
+<span id="cb3-151"><a href="#cb3-151" tabindex="-1"></a>  <span class="at">effect =</span> qaly,</span>
+<span id="cb3-152"><a href="#cb3-152" tabindex="-1"></a>  <span class="at">init =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">0</span>),</span>
+<span id="cb3-153"><a href="#cb3-153" tabindex="-1"></a>  <span class="at">method =</span> <span class="st">&quot;life-table&quot;</span></span>
+<span id="cb3-154"><a href="#cb3-154" tabindex="-1"></a>)</span></code></pre></div>
+</div>
+<div id="dynamic-pricing-1" class="section level3">
+<h3>Dynamic pricing</h3>
+<p>The dynamic pricing assumptions can be codified as follows.</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a><span class="co"># Dates</span></span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a><span class="co"># Date of calculation = 1 September 2025</span></span>
+<span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a>doc <span class="ot">&lt;-</span> lubridate<span class="sc">::</span><span class="fu">ymd</span>(<span class="st">&quot;20250901&quot;</span>)</span>
+<span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a><span class="co"># Date of LOE for SoC = 1 January 2028</span></span>
+<span id="cb4-5"><a href="#cb4-5" tabindex="-1"></a>loe_soc_start <span class="ot">&lt;-</span> lubridate<span class="sc">::</span><span class="fu">ymd</span>(<span class="st">&quot;20280101&quot;</span>)</span>
+<span id="cb4-6"><a href="#cb4-6" tabindex="-1"></a><span class="co"># Maturation of SoC prices by LOE + 1 year, i.e. = 1 January 2029</span></span>
+<span id="cb4-7"><a href="#cb4-7" tabindex="-1"></a>loe_soc_end <span class="ot">&lt;-</span> lubridate<span class="sc">::</span><span class="fu">ymd</span>(<span class="st">&quot;20290101&quot;</span>) </span>
+<span id="cb4-8"><a href="#cb4-8" tabindex="-1"></a><span class="co"># Date of LOE for new treatment = 1 January 2031</span></span>
+<span id="cb4-9"><a href="#cb4-9" tabindex="-1"></a>loe_new_start <span class="ot">&lt;-</span> lubridate<span class="sc">::</span><span class="fu">ymd</span>(<span class="st">&quot;20310101&quot;</span>)</span>
+<span id="cb4-10"><a href="#cb4-10" tabindex="-1"></a><span class="co"># Maturation of new treatment prices by LOE + 1 year, i.e. = 1 January 2032</span></span>
+<span id="cb4-11"><a href="#cb4-11" tabindex="-1"></a>loe_new_end <span class="ot">&lt;-</span> lubridate<span class="sc">::</span><span class="fu">ymd</span>(<span class="st">&quot;20320101&quot;</span>) </span>
+<span id="cb4-12"><a href="#cb4-12" tabindex="-1"></a></span>
+<span id="cb4-13"><a href="#cb4-13" tabindex="-1"></a><span class="co"># Effect of LoEs on prices once mature</span></span>
+<span id="cb4-14"><a href="#cb4-14" tabindex="-1"></a>loe_effect_soc <span class="ot">&lt;-</span> <span class="fl">0.7</span></span>
+<span id="cb4-15"><a href="#cb4-15" tabindex="-1"></a>loe_effect_new <span class="ot">&lt;-</span> <span class="fl">0.5</span></span>
+<span id="cb4-16"><a href="#cb4-16" tabindex="-1"></a></span>
+<span id="cb4-17"><a href="#cb4-17" tabindex="-1"></a><span class="co"># Calculation of weeks since DoC for LoEs and price maturities</span></span>
+<span id="cb4-18"><a href="#cb4-18" tabindex="-1"></a>wk_start_soc <span class="ot">&lt;-</span> <span class="fu">floor</span>((loe_soc_start<span class="sc">-</span>doc) <span class="sc">/</span> lubridate<span class="sc">::</span><span class="fu">dweeks</span>(<span class="dv">1</span>))</span>
+<span id="cb4-19"><a href="#cb4-19" tabindex="-1"></a>wk_end_soc <span class="ot">&lt;-</span> <span class="fu">floor</span>((loe_soc_end<span class="sc">-</span>doc) <span class="sc">/</span> lubridate<span class="sc">::</span><span class="fu">dweeks</span>(<span class="dv">1</span>))</span>
+<span id="cb4-20"><a href="#cb4-20" tabindex="-1"></a>wk_start_new <span class="ot">&lt;-</span> <span class="fu">floor</span>((loe_new_start<span class="sc">-</span>doc) <span class="sc">/</span> lubridate<span class="sc">::</span><span class="fu">dweeks</span>(<span class="dv">1</span>))</span>
+<span id="cb4-21"><a href="#cb4-21" tabindex="-1"></a>wk_end_new <span class="ot">&lt;-</span> <span class="fu">floor</span>((loe_new_end<span class="sc">-</span>doc) <span class="sc">/</span> lubridate<span class="sc">::</span><span class="fu">dweeks</span>(<span class="dv">1</span>))</span>
+<span id="cb4-22"><a href="#cb4-22" tabindex="-1"></a></span>
+<span id="cb4-23"><a href="#cb4-23" tabindex="-1"></a><span class="co"># Price maturity times</span></span>
+<span id="cb4-24"><a href="#cb4-24" tabindex="-1"></a>wk_mature_soc <span class="ot">&lt;-</span> wk_end_soc <span class="sc">-</span> wk_start_soc</span>
+<span id="cb4-25"><a href="#cb4-25" tabindex="-1"></a>wk_mature_new <span class="ot">&lt;-</span> wk_end_new <span class="sc">-</span> wk_start_new</span>
+<span id="cb4-26"><a href="#cb4-26" tabindex="-1"></a></span>
+<span id="cb4-27"><a href="#cb4-27" tabindex="-1"></a><span class="co"># Create a tibble of price indices of length 2T, then pull out columns as needed</span></span>
+<span id="cb4-28"><a href="#cb4-28" tabindex="-1"></a><span class="co"># We only need of length T for now, but need of length 2T for future calculations later</span></span>
+<span id="cb4-29"><a href="#cb4-29" tabindex="-1"></a>pricetib <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb4-30"><a href="#cb4-30" tabindex="-1"></a>  <span class="at">model_time =</span> <span class="dv">1</span><span class="sc">:</span>(<span class="dv">2</span><span class="sc">*</span>Ncycles),</span>
+<span id="cb4-31"><a href="#cb4-31" tabindex="-1"></a>  <span class="at">model_year =</span> model_time <span class="sc">*</span> cycle_years,</span>
+<span id="cb4-32"><a href="#cb4-32" tabindex="-1"></a>  <span class="at">static =</span> <span class="dv">1</span>,</span>
+<span id="cb4-33"><a href="#cb4-33" tabindex="-1"></a>  <span class="at">geninfl =</span> (<span class="dv">1</span> <span class="sc">+</span> infl_cycle)<span class="sc">^</span>(model_time <span class="sc">-</span> <span class="dv">1</span>),</span>
+<span id="cb4-34"><a href="#cb4-34" tabindex="-1"></a>  <span class="at">loef_soc =</span> <span class="fu">pmin</span>(<span class="fu">pmax</span>(model_time <span class="sc">-</span> wk_start_soc, <span class="dv">0</span>), wk_mature_soc) <span class="sc">/</span> wk_mature_soc,</span>
+<span id="cb4-35"><a href="#cb4-35" tabindex="-1"></a>  <span class="at">loef_new =</span> <span class="fu">pmin</span>(<span class="fu">pmax</span>(model_time <span class="sc">-</span> wk_start_new, <span class="dv">0</span>), wk_mature_new) <span class="sc">/</span> wk_mature_new,</span>
+<span id="cb4-36"><a href="#cb4-36" tabindex="-1"></a>  <span class="at">dyn_soc =</span> geninfl <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> loe_effect_soc <span class="sc">*</span> loef_soc),</span>
+<span id="cb4-37"><a href="#cb4-37" tabindex="-1"></a>  <span class="at">dyn_new =</span> geninfl <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> loe_effect_new <span class="sc">*</span> loef_new)</span>
+<span id="cb4-38"><a href="#cb4-38" tabindex="-1"></a>)</span>
+<span id="cb4-39"><a href="#cb4-39" tabindex="-1"></a></span>
+<span id="cb4-40"><a href="#cb4-40" tabindex="-1"></a><span class="co"># Price indices required for calculations</span></span>
+<span id="cb4-41"><a href="#cb4-41" tabindex="-1"></a>prices_oth <span class="ot">&lt;-</span> pricetib<span class="sc">$</span>geninfl</span>
+<span id="cb4-42"><a href="#cb4-42" tabindex="-1"></a>prices_static <span class="ot">&lt;-</span> pricetib<span class="sc">$</span>static</span>
+<span id="cb4-43"><a href="#cb4-43" tabindex="-1"></a>prices_dyn_soc <span class="ot">&lt;-</span> pricetib<span class="sc">$</span>dyn_soc</span>
+<span id="cb4-44"><a href="#cb4-44" tabindex="-1"></a>prices_dyn_new <span class="ot">&lt;-</span> pricetib<span class="sc">$</span>dyn_new</span></code></pre></div>
+</div>
+<div id="dynamic-uptake-1" class="section level3">
+<h3>Dynamic uptake</h3>
+<p>The dynamic uptake assumptions can be codified as follows.</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a><span class="co"># Time for uptake to occur</span></span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a>uptake_years <span class="ot">&lt;-</span> <span class="dv">2</span></span>
+<span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a></span>
+<span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a><span class="co"># Uptake vector for non-dynamic uptake</span></span>
+<span id="cb5-5"><a href="#cb5-5" tabindex="-1"></a>uptake_single <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="fu">rep</span>(<span class="dv">0</span>, Ncycles<span class="dv">-1</span>))</span>
+<span id="cb5-6"><a href="#cb5-6" tabindex="-1"></a></span>
+<span id="cb5-7"><a href="#cb5-7" tabindex="-1"></a><span class="co"># Uptake vector for dynamic uptake</span></span>
+<span id="cb5-8"><a href="#cb5-8" tabindex="-1"></a>uptake_weeks <span class="ot">&lt;-</span> <span class="fu">round</span>(uptake_years <span class="sc">/</span> cycle_years)</span>
+<span id="cb5-9"><a href="#cb5-9" tabindex="-1"></a>share_multi <span class="ot">&lt;-</span> <span class="fu">c</span>((<span class="dv">1</span><span class="sc">:</span>uptake_weeks)<span class="sc">/</span>uptake_weeks, <span class="fu">rep</span>(<span class="dv">1</span>, Ncycles<span class="sc">-</span>uptake_weeks))</span>
+<span id="cb5-10"><a href="#cb5-10" tabindex="-1"></a>uptake_multi <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="dv">1</span>, Ncycles) <span class="sc">*</span> share_multi</span></code></pre></div>
+</div>
+</div>
+<div id="results" class="section level2">
+<h2>Results</h2>
+<div id="without-dynamic-pricing-or-dynamic-uptake" class="section level3">
+<h3>Without dynamic pricing or dynamic uptake</h3>
+<p>The conventional cost-effectiveness model is static.</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a>heemodel</span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a><span class="co">#&gt; 2 strategies run for 1044 cycles.</span></span>
+<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a><span class="co">#&gt; Initial state counts:</span></span>
+<span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb6-6"><a href="#cb6-6" tabindex="-1"></a><span class="co">#&gt; PF = 1</span></span>
+<span id="cb6-7"><a href="#cb6-7" tabindex="-1"></a><span class="co">#&gt; PD = 0</span></span>
+<span id="cb6-8"><a href="#cb6-8" tabindex="-1"></a><span class="co">#&gt; Death = 0</span></span>
+<span id="cb6-9"><a href="#cb6-9" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb6-10"><a href="#cb6-10" tabindex="-1"></a><span class="co">#&gt; Counting method: &#39;life-table&#39;.</span></span>
+<span id="cb6-11"><a href="#cb6-11" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb6-12"><a href="#cb6-12" tabindex="-1"></a><span class="co">#&gt; Values:</span></span>
+<span id="cb6-13"><a href="#cb6-13" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb6-14"><a href="#cb6-14" tabindex="-1"></a><span class="co">#&gt;     cost_daq_soc cost_daq_new cost_dadmin cost_dman   cost_ae cost_subs</span></span>
+<span id="cb6-15"><a href="#cb6-15" tabindex="-1"></a><span class="co">#&gt; soc     19455.25          0.0    2431.906  4601.624  8000.267  42634.43</span></span>
+<span id="cb6-16"><a href="#cb6-16" tabindex="-1"></a><span class="co">#&gt; new         0.00     141997.2    7099.860  8666.132 19999.582  16394.22</span></span>
+<span id="cb6-17"><a href="#cb6-17" tabindex="-1"></a><span class="co">#&gt;     cost_total   pf_year life_year     qaly</span></span>
+<span id="cb6-18"><a href="#cb6-18" tabindex="-1"></a><span class="co">#&gt; soc   77123.47 0.9321475  1.613053 1.154261</span></span>
+<span id="cb6-19"><a href="#cb6-19" tabindex="-1"></a><span class="co">#&gt; new  194156.99 1.8142467  2.861562 2.079786</span></span>
+<span id="cb6-20"><a href="#cb6-20" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb6-21"><a href="#cb6-21" tabindex="-1"></a><span class="co">#&gt; Efficiency frontier:</span></span>
+<span id="cb6-22"><a href="#cb6-22" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb6-23"><a href="#cb6-23" tabindex="-1"></a><span class="co">#&gt; soc -&gt; new</span></span>
+<span id="cb6-24"><a href="#cb6-24" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb6-25"><a href="#cb6-25" tabindex="-1"></a><span class="co">#&gt; Differences:</span></span>
+<span id="cb6-26"><a href="#cb6-26" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb6-27"><a href="#cb6-27" tabindex="-1"></a><span class="co">#&gt;     Cost Diff. Effect Diff.   ICER Ref.</span></span>
+<span id="cb6-28"><a href="#cb6-28" tabindex="-1"></a><span class="co">#&gt; new   117033.5    0.9255249 126451  soc</span></span></code></pre></div>
+<p>Let’s examine each payoff more closely. The next steps extract a
+payoff vector from the model object. The model/object contains several
+payoffs accumulated in each timestep, calculated as at time zero:</p>
+<ul>
+<li>drug acquisition cost of the standard of care
+(<em>cost_daq_soc</em>),</li>
+<li>drug acquisition cost of the new intervention
+(<em>cost_daq_new</em>),</li>
+<li>cost of drug administration (<em>cost_dadmin</em>),</li>
+<li>cost of disease management (<em>cost_dman</em>),</li>
+<li>cost of treating adverse events (<em>cost_ae</em>),</li>
+<li>cost of subsequent lines of treatment (<em>cost_subs</em>),</li>
+<li>total cost (<em>cost_total</em>),</li>
+<li>progression-free life years (<em>pf_year</em>),</li>
+<li>life years (<em>life_year</em>), and</li>
+<li>QALYs (<em>qaly</em>).</li>
+</ul>
+<p>The <code>dynamicpv::get_dynfields()</code> function extracts these
+parameters from the <a href="https://cran.r-project.org/package=heemod">heemod</a> model
+object, and calculates ‘rolled-up’ values as at the start of each
+timestep rather than discounted to time zero. The rolled-up values are
+what <code>dynamicpv::dynpv()</code> requires.</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a><span class="co"># Pull out the payoffs of interest from oncpsm</span></span>
+<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a>payoffs <span class="ot">&lt;-</span> <span class="fu">get_dynfields</span>(</span>
+<span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a>    <span class="at">heemodel =</span> heemodel,</span>
+<span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a>    <span class="at">payoffs =</span> <span class="fu">c</span>(<span class="st">&quot;cost_daq_new&quot;</span>, <span class="st">&quot;cost_daq_soc&quot;</span>, <span class="st">&quot;cost_total&quot;</span>, <span class="st">&quot;qaly&quot;</span>, <span class="st">&quot;life_year&quot;</span>),</span>
+<span id="cb7-5"><a href="#cb7-5" tabindex="-1"></a>    <span class="at">discount =</span> <span class="st">&quot;disc&quot;</span></span>
+<span id="cb7-6"><a href="#cb7-6" tabindex="-1"></a>    ) <span class="sc">|&gt;</span></span>
+<span id="cb7-7"><a href="#cb7-7" tabindex="-1"></a>    <span class="fu">mutate</span>(</span>
+<span id="cb7-8"><a href="#cb7-8" tabindex="-1"></a>      <span class="at">model_years =</span> model_time <span class="sc">*</span> cycle_years,</span>
+<span id="cb7-9"><a href="#cb7-9" tabindex="-1"></a>      <span class="co"># Derive costs other than drug acquisition, as at time zero</span></span>
+<span id="cb7-10"><a href="#cb7-10" tabindex="-1"></a>      <span class="at">cost_nondaq =</span> cost_total <span class="sc">-</span> cost_daq_new <span class="sc">-</span> cost_daq_soc,</span>
+<span id="cb7-11"><a href="#cb7-11" tabindex="-1"></a>      <span class="co"># ... and at the start of each timestep</span></span>
+<span id="cb7-12"><a href="#cb7-12" tabindex="-1"></a>      <span class="at">cost_nondaq_rup =</span> cost_total_rup <span class="sc">-</span> cost_daq_new_rup <span class="sc">-</span> cost_daq_soc_rup</span>
+<span id="cb7-13"><a href="#cb7-13" tabindex="-1"></a>    )</span>
+<span id="cb7-14"><a href="#cb7-14" tabindex="-1"></a></span>
+<span id="cb7-15"><a href="#cb7-15" tabindex="-1"></a><span class="co"># Create and view dataset for SoC</span></span>
+<span id="cb7-16"><a href="#cb7-16" tabindex="-1"></a>hemout_soc <span class="ot">&lt;-</span> payoffs <span class="sc">|&gt;</span> <span class="fu">filter</span>(int<span class="sc">==</span><span class="st">&quot;soc&quot;</span>)</span>
+<span id="cb7-17"><a href="#cb7-17" tabindex="-1"></a><span class="fu">head</span>(hemout_soc)</span>
+<span id="cb7-18"><a href="#cb7-18" tabindex="-1"></a><span class="co">#&gt; # A tibble: 6 × 16</span></span>
+<span id="cb7-19"><a href="#cb7-19" tabindex="-1"></a><span class="co">#&gt;   model_time cost_daq_new cost_daq_soc cost_total   qaly life_year int      vt</span></span>
+<span id="cb7-20"><a href="#cb7-20" tabindex="-1"></a><span class="co">#&gt;        &lt;int&gt;        &lt;dbl&gt;        &lt;dbl&gt;      &lt;dbl&gt;  &lt;dbl&gt;     &lt;dbl&gt; &lt;chr&gt; &lt;dbl&gt;</span></span>
+<span id="cb7-21"><a href="#cb7-21" tabindex="-1"></a><span class="co">#&gt; 1          1            0         396.       695. 0.0153    0.0192 soc   1    </span></span>
+<span id="cb7-22"><a href="#cb7-22" tabindex="-1"></a><span class="co">#&gt; 2          2            0         388.       705. 0.0152    0.0191 soc   0.999</span></span>
+<span id="cb7-23"><a href="#cb7-23" tabindex="-1"></a><span class="co">#&gt; 3          3            0         380.       714. 0.0151    0.0191 soc   0.999</span></span>
+<span id="cb7-24"><a href="#cb7-24" tabindex="-1"></a><span class="co">#&gt; 4          4            0         372.       721. 0.0150    0.0191 soc   0.998</span></span>
+<span id="cb7-25"><a href="#cb7-25" tabindex="-1"></a><span class="co">#&gt; 5          5            0         365.       726. 0.0149    0.0190 soc   0.998</span></span>
+<span id="cb7-26"><a href="#cb7-26" tabindex="-1"></a><span class="co">#&gt; 6          6            0         357.       730. 0.0148    0.0189 soc   0.997</span></span>
+<span id="cb7-27"><a href="#cb7-27" tabindex="-1"></a><span class="co">#&gt; # ℹ 8 more variables: cost_daq_new_rup &lt;dbl&gt;, cost_daq_soc_rup &lt;dbl&gt;,</span></span>
+<span id="cb7-28"><a href="#cb7-28" tabindex="-1"></a><span class="co">#&gt; #   cost_total_rup &lt;dbl&gt;, qaly_rup &lt;dbl&gt;, life_year_rup &lt;dbl&gt;,</span></span>
+<span id="cb7-29"><a href="#cb7-29" tabindex="-1"></a><span class="co">#&gt; #   model_years &lt;dbl&gt;, cost_nondaq &lt;dbl&gt;, cost_nondaq_rup &lt;dbl&gt;</span></span>
+<span id="cb7-30"><a href="#cb7-30" tabindex="-1"></a></span>
+<span id="cb7-31"><a href="#cb7-31" tabindex="-1"></a><span class="co"># Create and view dataset for new intervention</span></span>
+<span id="cb7-32"><a href="#cb7-32" tabindex="-1"></a>hemout_new <span class="ot">&lt;-</span> payoffs <span class="sc">|&gt;</span> <span class="fu">filter</span>(int<span class="sc">==</span><span class="st">&quot;new&quot;</span>)</span>
+<span id="cb7-33"><a href="#cb7-33" tabindex="-1"></a><span class="fu">head</span>(hemout_new)</span>
+<span id="cb7-34"><a href="#cb7-34" tabindex="-1"></a><span class="co">#&gt; # A tibble: 6 × 16</span></span>
+<span id="cb7-35"><a href="#cb7-35" tabindex="-1"></a><span class="co">#&gt;   model_time cost_daq_new cost_daq_soc cost_total   qaly life_year int      vt</span></span>
+<span id="cb7-36"><a href="#cb7-36" tabindex="-1"></a><span class="co">#&gt;        &lt;int&gt;        &lt;dbl&gt;        &lt;dbl&gt;      &lt;dbl&gt;  &lt;dbl&gt;     &lt;dbl&gt; &lt;chr&gt; &lt;dbl&gt;</span></span>
+<span id="cb7-37"><a href="#cb7-37" tabindex="-1"></a><span class="co">#&gt; 1          1        1493.            0      1847. 0.0153    0.0192 new   1    </span></span>
+<span id="cb7-38"><a href="#cb7-38" tabindex="-1"></a><span class="co">#&gt; 2          2        1477.            0      1831. 0.0153    0.0192 new   0.999</span></span>
+<span id="cb7-39"><a href="#cb7-39" tabindex="-1"></a><span class="co">#&gt; 3          3        1461.            0      1815. 0.0152    0.0191 new   0.999</span></span>
+<span id="cb7-40"><a href="#cb7-40" tabindex="-1"></a><span class="co">#&gt; 4          4        1446.            0      1799. 0.0152    0.0191 new   0.998</span></span>
+<span id="cb7-41"><a href="#cb7-41" tabindex="-1"></a><span class="co">#&gt; 5          5        1431.            0      1783. 0.0151    0.0190 new   0.998</span></span>
+<span id="cb7-42"><a href="#cb7-42" tabindex="-1"></a><span class="co">#&gt; 6          6        1416.            0      1766. 0.0150    0.0190 new   0.997</span></span>
+<span id="cb7-43"><a href="#cb7-43" tabindex="-1"></a><span class="co">#&gt; # ℹ 8 more variables: cost_daq_new_rup &lt;dbl&gt;, cost_daq_soc_rup &lt;dbl&gt;,</span></span>
+<span id="cb7-44"><a href="#cb7-44" tabindex="-1"></a><span class="co">#&gt; #   cost_total_rup &lt;dbl&gt;, qaly_rup &lt;dbl&gt;, life_year_rup &lt;dbl&gt;,</span></span>
+<span id="cb7-45"><a href="#cb7-45" tabindex="-1"></a><span class="co">#&gt; #   model_years &lt;dbl&gt;, cost_nondaq &lt;dbl&gt;, cost_nondaq_rup &lt;dbl&gt;</span></span></code></pre></div>
+</div>
+<div id="scenario-1-no-dynamic-uptake-or-pricing" class="section level3">
+<h3>Scenario 1: No dynamic uptake or pricing</h3>
+<p>With non-dynamic uptake, we use
+<code>uptakes</code>=<code>uptake_single</code>=1. Drug acquisition
+costs are constant in real terms (<code>prices=prices_static</code>) and
+are discounted at the risk-free real rate
+(<code>discrate=disc_cycle</code>). Other costs rise in line with
+general price inflation (<code>prices=prices_oth</code>) and are
+discounted at nominal discount rates
+(<code>discrate=nomdisc_cycle</code>). QALYs are not affected by price
+inflation (<code>prices=prices_static</code>) and are discounted at the
+risk-free real rate (<code>discrate=disc_cycle</code>).</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a><span class="co"># SOC, costs other than drug acquisition</span></span>
+<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a>s1_soc_othcost <span class="ot">&lt;-</span> dynamicpv<span class="sc">::</span><span class="fu">dynpv</span>(</span>
+<span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a>    <span class="at">uptakes =</span> uptake_single,</span>
+<span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a>    <span class="at">payoffs =</span> hemout_soc<span class="sc">$</span>cost_nondaq_rup,</span>
+<span id="cb8-5"><a href="#cb8-5" tabindex="-1"></a>    <span class="at">prices =</span> prices_oth,</span>
+<span id="cb8-6"><a href="#cb8-6" tabindex="-1"></a>    <span class="at">discrate =</span> nomdisc_cycle</span>
+<span id="cb8-7"><a href="#cb8-7" tabindex="-1"></a>    )</span>
+<span id="cb8-8"><a href="#cb8-8" tabindex="-1"></a></span>
+<span id="cb8-9"><a href="#cb8-9" tabindex="-1"></a><span class="co"># SOC, drug acquisition costs</span></span>
+<span id="cb8-10"><a href="#cb8-10" tabindex="-1"></a>s1_soc_daqcost <span class="ot">&lt;-</span> dynamicpv<span class="sc">::</span><span class="fu">dynpv</span>(</span>
+<span id="cb8-11"><a href="#cb8-11" tabindex="-1"></a>    <span class="at">uptakes =</span> uptake_single,</span>
+<span id="cb8-12"><a href="#cb8-12" tabindex="-1"></a>    <span class="at">payoffs =</span> hemout_soc<span class="sc">$</span>cost_daq_soc_rup,</span>
+<span id="cb8-13"><a href="#cb8-13" tabindex="-1"></a>    <span class="at">prices =</span> prices_static,</span>
+<span id="cb8-14"><a href="#cb8-14" tabindex="-1"></a>    <span class="at">discrate =</span> disc_cycle</span>
+<span id="cb8-15"><a href="#cb8-15" tabindex="-1"></a>    )</span>
+<span id="cb8-16"><a href="#cb8-16" tabindex="-1"></a></span>
+<span id="cb8-17"><a href="#cb8-17" tabindex="-1"></a><span class="co"># SOC, total costs</span></span>
+<span id="cb8-18"><a href="#cb8-18" tabindex="-1"></a>s1_soc_cost <span class="ot">&lt;-</span> s1_soc_daqcost <span class="sc">+</span> s1_soc_othcost</span>
+<span id="cb8-19"><a href="#cb8-19" tabindex="-1"></a></span>
+<span id="cb8-20"><a href="#cb8-20" tabindex="-1"></a><span class="co"># SOC, QALYs</span></span>
+<span id="cb8-21"><a href="#cb8-21" tabindex="-1"></a>s1_soc_qaly <span class="ot">&lt;-</span> dynamicpv<span class="sc">::</span><span class="fu">dynpv</span>(</span>
+<span id="cb8-22"><a href="#cb8-22" tabindex="-1"></a>    <span class="at">uptakes =</span> uptake_single,</span>
+<span id="cb8-23"><a href="#cb8-23" tabindex="-1"></a>    <span class="at">payoffs =</span> hemout_soc<span class="sc">$</span>qaly_rup,</span>
+<span id="cb8-24"><a href="#cb8-24" tabindex="-1"></a>    <span class="at">prices =</span> prices_static,</span>
+<span id="cb8-25"><a href="#cb8-25" tabindex="-1"></a>    <span class="at">discrate =</span> disc_cycle</span>
+<span id="cb8-26"><a href="#cb8-26" tabindex="-1"></a>    )</span>
+<span id="cb8-27"><a href="#cb8-27" tabindex="-1"></a></span>
+<span id="cb8-28"><a href="#cb8-28" tabindex="-1"></a><span class="co"># New intervention, costs other than drug acquisition</span></span>
+<span id="cb8-29"><a href="#cb8-29" tabindex="-1"></a>s1_new_othcost <span class="ot">&lt;-</span> dynamicpv<span class="sc">::</span><span class="fu">dynpv</span>(</span>
+<span id="cb8-30"><a href="#cb8-30" tabindex="-1"></a>    <span class="at">uptakes =</span> uptake_single,</span>
+<span id="cb8-31"><a href="#cb8-31" tabindex="-1"></a>    <span class="at">payoffs =</span> hemout_new<span class="sc">$</span>cost_nondaq_rup,</span>
+<span id="cb8-32"><a href="#cb8-32" tabindex="-1"></a>    <span class="at">prices =</span> prices_oth,</span>
+<span id="cb8-33"><a href="#cb8-33" tabindex="-1"></a>    <span class="at">discrate =</span> nomdisc_cycle</span>
+<span id="cb8-34"><a href="#cb8-34" tabindex="-1"></a>    )</span>
+<span id="cb8-35"><a href="#cb8-35" tabindex="-1"></a></span>
+<span id="cb8-36"><a href="#cb8-36" tabindex="-1"></a><span class="co"># New intervention, drug acquisition costs</span></span>
+<span id="cb8-37"><a href="#cb8-37" tabindex="-1"></a>s1_new_daqcost <span class="ot">&lt;-</span> dynamicpv<span class="sc">::</span><span class="fu">dynpv</span>(</span>
+<span id="cb8-38"><a href="#cb8-38" tabindex="-1"></a>    <span class="at">uptakes =</span> uptake_single,</span>
+<span id="cb8-39"><a href="#cb8-39" tabindex="-1"></a>    <span class="at">payoffs =</span> hemout_new<span class="sc">$</span>cost_daq_new_rup,</span>
+<span id="cb8-40"><a href="#cb8-40" tabindex="-1"></a>    <span class="at">prices =</span> prices_static,</span>
+<span id="cb8-41"><a href="#cb8-41" tabindex="-1"></a>    <span class="at">discrate =</span> disc_cycle</span>
+<span id="cb8-42"><a href="#cb8-42" tabindex="-1"></a>    )</span>
+<span id="cb8-43"><a href="#cb8-43" tabindex="-1"></a></span>
+<span id="cb8-44"><a href="#cb8-44" tabindex="-1"></a><span class="co"># New intervention, total costs</span></span>
+<span id="cb8-45"><a href="#cb8-45" tabindex="-1"></a>s1_new_cost <span class="ot">&lt;-</span> s1_new_daqcost <span class="sc">+</span> s1_new_othcost</span>
+<span id="cb8-46"><a href="#cb8-46" tabindex="-1"></a></span>
+<span id="cb8-47"><a href="#cb8-47" tabindex="-1"></a><span class="co"># New intervention, QALYs</span></span>
+<span id="cb8-48"><a href="#cb8-48" tabindex="-1"></a>s1_new_qaly <span class="ot">&lt;-</span> dynamicpv<span class="sc">::</span><span class="fu">dynpv</span>(</span>
+<span id="cb8-49"><a href="#cb8-49" tabindex="-1"></a>    <span class="at">uptakes =</span> uptake_single,</span>
+<span id="cb8-50"><a href="#cb8-50" tabindex="-1"></a>    <span class="at">payoffs =</span> hemout_new<span class="sc">$</span>qaly_rup,</span>
+<span id="cb8-51"><a href="#cb8-51" tabindex="-1"></a>    <span class="at">prices =</span> prices_static,</span>
+<span id="cb8-52"><a href="#cb8-52" tabindex="-1"></a>    <span class="at">discrate =</span> disc_cycle</span>
+<span id="cb8-53"><a href="#cb8-53" tabindex="-1"></a>    )</span>
+<span id="cb8-54"><a href="#cb8-54" tabindex="-1"></a></span>
+<span id="cb8-55"><a href="#cb8-55" tabindex="-1"></a><span class="co"># Incremental cost</span></span>
+<span id="cb8-56"><a href="#cb8-56" tabindex="-1"></a>s1_icost <span class="ot">&lt;-</span> s1_new_cost <span class="sc">-</span> s1_soc_cost</span>
+<span id="cb8-57"><a href="#cb8-57" tabindex="-1"></a></span>
+<span id="cb8-58"><a href="#cb8-58" tabindex="-1"></a><span class="fu">summary</span>(s1_icost)</span>
+<span id="cb8-59"><a href="#cb8-59" tabindex="-1"></a><span class="co">#&gt; Summary of Dynamic Pricing and Uptake</span></span>
+<span id="cb8-60"><a href="#cb8-60" tabindex="-1"></a><span class="co">#&gt;      Number of cohorts:             1044 </span></span>
+<span id="cb8-61"><a href="#cb8-61" tabindex="-1"></a><span class="co">#&gt;      Number of times:               1 </span></span>
+<span id="cb8-62"><a href="#cb8-62" tabindex="-1"></a><span class="co">#&gt;      Total uptake:                  0 </span></span>
+<span id="cb8-63"><a href="#cb8-63" tabindex="-1"></a><span class="co">#&gt;      Total present value:           117033.5 </span></span>
+<span id="cb8-64"><a href="#cb8-64" tabindex="-1"></a><span class="co">#&gt;      Mean present value:            Inf</span></span>
+<span id="cb8-65"><a href="#cb8-65" tabindex="-1"></a></span>
+<span id="cb8-66"><a href="#cb8-66" tabindex="-1"></a><span class="co"># Incremental QALY</span></span>
+<span id="cb8-67"><a href="#cb8-67" tabindex="-1"></a>s1_iqaly <span class="ot">&lt;-</span> s1_new_qaly <span class="sc">-</span> s1_soc_qaly</span>
+<span id="cb8-68"><a href="#cb8-68" tabindex="-1"></a></span>
+<span id="cb8-69"><a href="#cb8-69" tabindex="-1"></a><span class="fu">summary</span>(s1_iqaly)</span>
+<span id="cb8-70"><a href="#cb8-70" tabindex="-1"></a><span class="co">#&gt; Summary of Dynamic Pricing and Uptake</span></span>
+<span id="cb8-71"><a href="#cb8-71" tabindex="-1"></a><span class="co">#&gt;      Number of cohorts:             1044 </span></span>
+<span id="cb8-72"><a href="#cb8-72" tabindex="-1"></a><span class="co">#&gt;      Number of times:               1 </span></span>
+<span id="cb8-73"><a href="#cb8-73" tabindex="-1"></a><span class="co">#&gt;      Total uptake:                  0 </span></span>
+<span id="cb8-74"><a href="#cb8-74" tabindex="-1"></a><span class="co">#&gt;      Total present value:           0.9255249 </span></span>
+<span id="cb8-75"><a href="#cb8-75" tabindex="-1"></a><span class="co">#&gt;      Mean present value:            Inf</span></span>
+<span id="cb8-76"><a href="#cb8-76" tabindex="-1"></a></span>
+<span id="cb8-77"><a href="#cb8-77" tabindex="-1"></a><span class="co"># ICER</span></span>
+<span id="cb8-78"><a href="#cb8-78" tabindex="-1"></a>s1_icer <span class="ot">&lt;-</span> <span class="fu">total</span>(s1_icost) <span class="sc">/</span> <span class="fu">total</span>(s1_iqaly)</span>
+<span id="cb8-79"><a href="#cb8-79" tabindex="-1"></a>s1_icer</span>
+<span id="cb8-80"><a href="#cb8-80" tabindex="-1"></a><span class="co">#&gt; [1] 126451</span></span></code></pre></div>
+<p>These results show that the new intervention is associated with
+$117,034 incremental costs relative to the standard of care (including
+$141,997 of drug acquisition costs for the new intervention) and 0.926
+incremental QALYs. The cumulative ICER (incremental cost per QALY) is
+$126,451 per QALY at the 20 year time horizon.</p>
+</div>
+<div id="scenario-2-dynamic-pricing-no-dynamic-uptake" class="section level3">
+<h3>Scenario 2: Dynamic pricing, no dynamic uptake</h3>
+<p>The costs of drug acquisition in each arm differ in Scenario 2
+through applying the relevant dynamic price index
+(<code>prices_dyn_soc</code> and <code>prices_dyn_new</code>), with
+discounting at nominal rates (<code>discrate = nomdisc_cycle</code>).
+Otherwise costs and QALYs are unchanged from Scenario 1.</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a><span class="co"># SOC, costs other than drug acquisition are unchanged</span></span>
+<span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a>s2_soc_othcost <span class="ot">&lt;-</span> s1_soc_othcost</span>
+<span id="cb9-3"><a href="#cb9-3" tabindex="-1"></a></span>
+<span id="cb9-4"><a href="#cb9-4" tabindex="-1"></a><span class="co"># SoC, drug acquisition costs</span></span>
+<span id="cb9-5"><a href="#cb9-5" tabindex="-1"></a>s2_soc_daqcost <span class="ot">&lt;-</span> dynamicpv<span class="sc">::</span><span class="fu">dynpv</span>(</span>
+<span id="cb9-6"><a href="#cb9-6" tabindex="-1"></a>    <span class="at">uptakes =</span> uptake_single,</span>
+<span id="cb9-7"><a href="#cb9-7" tabindex="-1"></a>    <span class="at">payoffs =</span> hemout_soc<span class="sc">$</span>cost_daq_soc_rup,</span>
+<span id="cb9-8"><a href="#cb9-8" tabindex="-1"></a>    <span class="at">prices =</span> prices_dyn_soc,</span>
+<span id="cb9-9"><a href="#cb9-9" tabindex="-1"></a>    <span class="at">discrate =</span> nomdisc_cycle</span>
+<span id="cb9-10"><a href="#cb9-10" tabindex="-1"></a>    )</span>
+<span id="cb9-11"><a href="#cb9-11" tabindex="-1"></a></span>
+<span id="cb9-12"><a href="#cb9-12" tabindex="-1"></a><span class="co"># SoC, total costs</span></span>
+<span id="cb9-13"><a href="#cb9-13" tabindex="-1"></a>s2_soc_cost <span class="ot">&lt;-</span> s2_soc_daqcost <span class="sc">+</span> s2_soc_othcost</span>
+<span id="cb9-14"><a href="#cb9-14" tabindex="-1"></a></span>
+<span id="cb9-15"><a href="#cb9-15" tabindex="-1"></a><span class="co"># SoC, QALYs are unchanged</span></span>
+<span id="cb9-16"><a href="#cb9-16" tabindex="-1"></a>s2_soc_qaly <span class="ot">&lt;-</span> s1_soc_qaly</span>
+<span id="cb9-17"><a href="#cb9-17" tabindex="-1"></a></span>
+<span id="cb9-18"><a href="#cb9-18" tabindex="-1"></a><span class="co"># New intervention, costs other than drug acquisition are unchanged</span></span>
+<span id="cb9-19"><a href="#cb9-19" tabindex="-1"></a>s2_new_othcost <span class="ot">&lt;-</span> s1_new_othcost</span>
+<span id="cb9-20"><a href="#cb9-20" tabindex="-1"></a></span>
+<span id="cb9-21"><a href="#cb9-21" tabindex="-1"></a><span class="co"># New intervention, drug acquisition costs</span></span>
+<span id="cb9-22"><a href="#cb9-22" tabindex="-1"></a>s2_new_daqcost <span class="ot">&lt;-</span> dynamicpv<span class="sc">::</span><span class="fu">dynpv</span>(</span>
+<span id="cb9-23"><a href="#cb9-23" tabindex="-1"></a>    <span class="at">uptakes =</span> uptake_single,</span>
+<span id="cb9-24"><a href="#cb9-24" tabindex="-1"></a>    <span class="at">payoffs =</span> hemout_new<span class="sc">$</span>cost_daq_new_rup,</span>
+<span id="cb9-25"><a href="#cb9-25" tabindex="-1"></a>    <span class="at">prices =</span> prices_dyn_new,</span>
+<span id="cb9-26"><a href="#cb9-26" tabindex="-1"></a>    <span class="at">discrate =</span> nomdisc_cycle</span>
+<span id="cb9-27"><a href="#cb9-27" tabindex="-1"></a>    )</span>
+<span id="cb9-28"><a href="#cb9-28" tabindex="-1"></a></span>
+<span id="cb9-29"><a href="#cb9-29" tabindex="-1"></a><span class="co"># New intervention, total costs</span></span>
+<span id="cb9-30"><a href="#cb9-30" tabindex="-1"></a>s2_new_cost <span class="ot">&lt;-</span> s2_new_daqcost <span class="sc">+</span> s2_new_othcost</span>
+<span id="cb9-31"><a href="#cb9-31" tabindex="-1"></a></span>
+<span id="cb9-32"><a href="#cb9-32" tabindex="-1"></a><span class="co"># New intervention, QALYs are unchanged</span></span>
+<span id="cb9-33"><a href="#cb9-33" tabindex="-1"></a>s2_new_qaly <span class="ot">&lt;-</span> s1_new_qaly</span>
+<span id="cb9-34"><a href="#cb9-34" tabindex="-1"></a></span>
+<span id="cb9-35"><a href="#cb9-35" tabindex="-1"></a><span class="co"># Incremental cost</span></span>
+<span id="cb9-36"><a href="#cb9-36" tabindex="-1"></a>s2_icost <span class="ot">&lt;-</span> s2_new_cost <span class="sc">-</span> s2_soc_cost</span>
+<span id="cb9-37"><a href="#cb9-37" tabindex="-1"></a></span>
+<span id="cb9-38"><a href="#cb9-38" tabindex="-1"></a><span class="fu">summary</span>(s2_icost)</span>
+<span id="cb9-39"><a href="#cb9-39" tabindex="-1"></a><span class="co">#&gt; Summary of Dynamic Pricing and Uptake</span></span>
+<span id="cb9-40"><a href="#cb9-40" tabindex="-1"></a><span class="co">#&gt;      Number of cohorts:             1044 </span></span>
+<span id="cb9-41"><a href="#cb9-41" tabindex="-1"></a><span class="co">#&gt;      Number of times:               1 </span></span>
+<span id="cb9-42"><a href="#cb9-42" tabindex="-1"></a><span class="co">#&gt;      Total uptake:                  0 </span></span>
+<span id="cb9-43"><a href="#cb9-43" tabindex="-1"></a><span class="co">#&gt;      Total present value:           114820 </span></span>
+<span id="cb9-44"><a href="#cb9-44" tabindex="-1"></a><span class="co">#&gt;      Mean present value:            Inf</span></span>
+<span id="cb9-45"><a href="#cb9-45" tabindex="-1"></a></span>
+<span id="cb9-46"><a href="#cb9-46" tabindex="-1"></a><span class="co"># Incremental QALY</span></span>
+<span id="cb9-47"><a href="#cb9-47" tabindex="-1"></a>s2_iqaly <span class="ot">&lt;-</span> s2_new_qaly <span class="sc">-</span> s2_soc_qaly</span>
+<span id="cb9-48"><a href="#cb9-48" tabindex="-1"></a></span>
+<span id="cb9-49"><a href="#cb9-49" tabindex="-1"></a><span class="fu">summary</span>(s2_iqaly)</span>
+<span id="cb9-50"><a href="#cb9-50" tabindex="-1"></a><span class="co">#&gt; Summary of Dynamic Pricing and Uptake</span></span>
+<span id="cb9-51"><a href="#cb9-51" tabindex="-1"></a><span class="co">#&gt;      Number of cohorts:             1044 </span></span>
+<span id="cb9-52"><a href="#cb9-52" tabindex="-1"></a><span class="co">#&gt;      Number of times:               1 </span></span>
+<span id="cb9-53"><a href="#cb9-53" tabindex="-1"></a><span class="co">#&gt;      Total uptake:                  0 </span></span>
+<span id="cb9-54"><a href="#cb9-54" tabindex="-1"></a><span class="co">#&gt;      Total present value:           0.9255249 </span></span>
+<span id="cb9-55"><a href="#cb9-55" tabindex="-1"></a><span class="co">#&gt;      Mean present value:            Inf</span></span>
+<span id="cb9-56"><a href="#cb9-56" tabindex="-1"></a></span>
+<span id="cb9-57"><a href="#cb9-57" tabindex="-1"></a><span class="co"># ICER</span></span>
+<span id="cb9-58"><a href="#cb9-58" tabindex="-1"></a>s2_icer <span class="ot">&lt;-</span> <span class="fu">total</span>(s2_icost) <span class="sc">/</span> <span class="fu">total</span>(s2_iqaly)</span>
+<span id="cb9-59"><a href="#cb9-59" tabindex="-1"></a>s2_icer</span>
+<span id="cb9-60"><a href="#cb9-60" tabindex="-1"></a><span class="co">#&gt; [1] 124059.3</span></span></code></pre></div>
+<p>Under scenario 2, the new intervention has an incremental
+cost-effectiveness of $124,059 per QALY (incremental costs of $114,820,
+incremental QALYs of 0.926).</p>
+</div>
+<div id="scenario-3-dynamic-uptake-not-dynamic-pricing" class="section level3">
+<h3>Scenario 3: Dynamic uptake, not dynamic pricing</h3>
+<p>The calculation for Scenario 3 is the same as for Scenario 1 except
+for dynamic uptake, which is handled by setting
+<code>uptakes = uptake_multi</code>.</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a><span class="co"># SOC, costs other than drug acquisition</span></span>
+<span id="cb10-2"><a href="#cb10-2" tabindex="-1"></a>s3_soc_othcost <span class="ot">&lt;-</span> dynamicpv<span class="sc">::</span><span class="fu">dynpv</span>(</span>
+<span id="cb10-3"><a href="#cb10-3" tabindex="-1"></a>    <span class="at">uptakes =</span> uptake_multi,</span>
+<span id="cb10-4"><a href="#cb10-4" tabindex="-1"></a>    <span class="at">payoffs =</span> hemout_soc<span class="sc">$</span>cost_nondaq_rup,</span>
+<span id="cb10-5"><a href="#cb10-5" tabindex="-1"></a>    <span class="at">prices =</span> prices_oth,</span>
+<span id="cb10-6"><a href="#cb10-6" tabindex="-1"></a>    <span class="at">discrate =</span> nomdisc_cycle</span>
+<span id="cb10-7"><a href="#cb10-7" tabindex="-1"></a>    )</span>
+<span id="cb10-8"><a href="#cb10-8" tabindex="-1"></a></span>
+<span id="cb10-9"><a href="#cb10-9" tabindex="-1"></a><span class="co"># SoC, drug acquisition costs</span></span>
+<span id="cb10-10"><a href="#cb10-10" tabindex="-1"></a>s3_soc_daqcost <span class="ot">&lt;-</span> dynamicpv<span class="sc">::</span><span class="fu">dynpv</span>(</span>
+<span id="cb10-11"><a href="#cb10-11" tabindex="-1"></a>    <span class="at">uptakes =</span> uptake_multi,</span>
+<span id="cb10-12"><a href="#cb10-12" tabindex="-1"></a>    <span class="at">payoffs =</span> hemout_soc<span class="sc">$</span>cost_daq_soc_rup,</span>
+<span id="cb10-13"><a href="#cb10-13" tabindex="-1"></a>    <span class="at">prices =</span> prices_static,</span>
+<span id="cb10-14"><a href="#cb10-14" tabindex="-1"></a>    <span class="at">discrate =</span> disc_cycle</span>
+<span id="cb10-15"><a href="#cb10-15" tabindex="-1"></a>    )</span>
+<span id="cb10-16"><a href="#cb10-16" tabindex="-1"></a></span>
+<span id="cb10-17"><a href="#cb10-17" tabindex="-1"></a><span class="co"># SoC, total costs</span></span>
+<span id="cb10-18"><a href="#cb10-18" tabindex="-1"></a>s3_soc_cost <span class="ot">&lt;-</span> s3_soc_daqcost <span class="sc">+</span> s3_soc_othcost</span>
+<span id="cb10-19"><a href="#cb10-19" tabindex="-1"></a></span>
+<span id="cb10-20"><a href="#cb10-20" tabindex="-1"></a><span class="co"># SoC, QALYs</span></span>
+<span id="cb10-21"><a href="#cb10-21" tabindex="-1"></a>s3_soc_qaly <span class="ot">&lt;-</span> dynamicpv<span class="sc">::</span><span class="fu">dynpv</span>(</span>
+<span id="cb10-22"><a href="#cb10-22" tabindex="-1"></a>    <span class="at">uptakes =</span> uptake_multi,</span>
+<span id="cb10-23"><a href="#cb10-23" tabindex="-1"></a>    <span class="at">payoffs =</span> hemout_soc<span class="sc">$</span>qaly_rup,</span>
+<span id="cb10-24"><a href="#cb10-24" tabindex="-1"></a>    <span class="at">prices =</span> prices_static,</span>
+<span id="cb10-25"><a href="#cb10-25" tabindex="-1"></a>    <span class="at">discrate =</span> disc_cycle</span>
+<span id="cb10-26"><a href="#cb10-26" tabindex="-1"></a>    )</span>
+<span id="cb10-27"><a href="#cb10-27" tabindex="-1"></a></span>
+<span id="cb10-28"><a href="#cb10-28" tabindex="-1"></a><span class="co"># New intervention, costs other than drug acquisition</span></span>
+<span id="cb10-29"><a href="#cb10-29" tabindex="-1"></a>s3_new_othcost <span class="ot">&lt;-</span> dynamicpv<span class="sc">::</span><span class="fu">dynpv</span>(</span>
+<span id="cb10-30"><a href="#cb10-30" tabindex="-1"></a>    <span class="at">uptakes =</span> uptake_multi,</span>
+<span id="cb10-31"><a href="#cb10-31" tabindex="-1"></a>    <span class="at">payoffs =</span> hemout_new<span class="sc">$</span>cost_nondaq_rup,</span>
+<span id="cb10-32"><a href="#cb10-32" tabindex="-1"></a>    <span class="at">prices =</span> prices_oth,</span>
+<span id="cb10-33"><a href="#cb10-33" tabindex="-1"></a>    <span class="at">discrate =</span> nomdisc_cycle</span>
+<span id="cb10-34"><a href="#cb10-34" tabindex="-1"></a>    )</span>
+<span id="cb10-35"><a href="#cb10-35" tabindex="-1"></a></span>
+<span id="cb10-36"><a href="#cb10-36" tabindex="-1"></a><span class="co"># New intervention, drug acquisition costs</span></span>
+<span id="cb10-37"><a href="#cb10-37" tabindex="-1"></a>s3_new_daqcost <span class="ot">&lt;-</span> dynamicpv<span class="sc">::</span><span class="fu">dynpv</span>(</span>
+<span id="cb10-38"><a href="#cb10-38" tabindex="-1"></a>    <span class="at">uptakes =</span> uptake_multi,</span>
+<span id="cb10-39"><a href="#cb10-39" tabindex="-1"></a>    <span class="at">payoffs =</span> hemout_new<span class="sc">$</span>cost_daq_new_rup,</span>
+<span id="cb10-40"><a href="#cb10-40" tabindex="-1"></a>    <span class="at">prices =</span> prices_static,</span>
+<span id="cb10-41"><a href="#cb10-41" tabindex="-1"></a>    <span class="at">discrate =</span> disc_cycle</span>
+<span id="cb10-42"><a href="#cb10-42" tabindex="-1"></a>    )</span>
+<span id="cb10-43"><a href="#cb10-43" tabindex="-1"></a></span>
+<span id="cb10-44"><a href="#cb10-44" tabindex="-1"></a><span class="co"># New intervention, total costs</span></span>
+<span id="cb10-45"><a href="#cb10-45" tabindex="-1"></a>s3_new_cost <span class="ot">&lt;-</span> s3_new_daqcost <span class="sc">+</span> s3_new_othcost</span>
+<span id="cb10-46"><a href="#cb10-46" tabindex="-1"></a></span>
+<span id="cb10-47"><a href="#cb10-47" tabindex="-1"></a><span class="co"># New intervention, QALYs</span></span>
+<span id="cb10-48"><a href="#cb10-48" tabindex="-1"></a>s3_new_qaly <span class="ot">&lt;-</span> dynamicpv<span class="sc">::</span><span class="fu">dynpv</span>(</span>
+<span id="cb10-49"><a href="#cb10-49" tabindex="-1"></a>    <span class="at">uptakes =</span> uptake_multi,</span>
+<span id="cb10-50"><a href="#cb10-50" tabindex="-1"></a>    <span class="at">payoffs =</span> hemout_new<span class="sc">$</span>qaly_rup,</span>
+<span id="cb10-51"><a href="#cb10-51" tabindex="-1"></a>    <span class="at">prices =</span> prices_static,</span>
+<span id="cb10-52"><a href="#cb10-52" tabindex="-1"></a>    <span class="at">discrate =</span> disc_cycle</span>
+<span id="cb10-53"><a href="#cb10-53" tabindex="-1"></a>    )</span>
+<span id="cb10-54"><a href="#cb10-54" tabindex="-1"></a></span>
+<span id="cb10-55"><a href="#cb10-55" tabindex="-1"></a><span class="co"># Incremental costs</span></span>
+<span id="cb10-56"><a href="#cb10-56" tabindex="-1"></a>s3_icost <span class="ot">&lt;-</span> s3_new_cost <span class="sc">-</span> s3_soc_cost</span>
+<span id="cb10-57"><a href="#cb10-57" tabindex="-1"></a></span>
+<span id="cb10-58"><a href="#cb10-58" tabindex="-1"></a><span class="fu">summary</span>(s3_icost)</span>
+<span id="cb10-59"><a href="#cb10-59" tabindex="-1"></a><span class="co">#&gt; Summary of Dynamic Pricing and Uptake</span></span>
+<span id="cb10-60"><a href="#cb10-60" tabindex="-1"></a><span class="co">#&gt;      Number of cohorts:             1044 </span></span>
+<span id="cb10-61"><a href="#cb10-61" tabindex="-1"></a><span class="co">#&gt;      Number of times:               1 </span></span>
+<span id="cb10-62"><a href="#cb10-62" tabindex="-1"></a><span class="co">#&gt;      Total uptake:                  0 </span></span>
+<span id="cb10-63"><a href="#cb10-63" tabindex="-1"></a><span class="co">#&gt;      Total present value:           78010854 </span></span>
+<span id="cb10-64"><a href="#cb10-64" tabindex="-1"></a><span class="co">#&gt;      Mean present value:            Inf</span></span>
+<span id="cb10-65"><a href="#cb10-65" tabindex="-1"></a></span>
+<span id="cb10-66"><a href="#cb10-66" tabindex="-1"></a><span class="co"># Incremental QALYs</span></span>
+<span id="cb10-67"><a href="#cb10-67" tabindex="-1"></a>s3_iqaly <span class="ot">&lt;-</span> s3_new_qaly <span class="sc">-</span> s3_soc_qaly</span>
+<span id="cb10-68"><a href="#cb10-68" tabindex="-1"></a></span>
+<span id="cb10-69"><a href="#cb10-69" tabindex="-1"></a><span class="fu">summary</span>(s3_iqaly)</span>
+<span id="cb10-70"><a href="#cb10-70" tabindex="-1"></a><span class="co">#&gt; Summary of Dynamic Pricing and Uptake</span></span>
+<span id="cb10-71"><a href="#cb10-71" tabindex="-1"></a><span class="co">#&gt;      Number of cohorts:             1044 </span></span>
+<span id="cb10-72"><a href="#cb10-72" tabindex="-1"></a><span class="co">#&gt;      Number of times:               1 </span></span>
+<span id="cb10-73"><a href="#cb10-73" tabindex="-1"></a><span class="co">#&gt;      Total uptake:                  0 </span></span>
+<span id="cb10-74"><a href="#cb10-74" tabindex="-1"></a><span class="co">#&gt;      Total present value:           520.8296 </span></span>
+<span id="cb10-75"><a href="#cb10-75" tabindex="-1"></a><span class="co">#&gt;      Mean present value:            Inf</span></span>
+<span id="cb10-76"><a href="#cb10-76" tabindex="-1"></a></span>
+<span id="cb10-77"><a href="#cb10-77" tabindex="-1"></a><span class="co"># ICER</span></span>
+<span id="cb10-78"><a href="#cb10-78" tabindex="-1"></a>s3_icer <span class="ot">&lt;-</span> <span class="fu">total</span>(s3_icost) <span class="sc">/</span> <span class="fu">total</span>(s3_iqaly)</span>
+<span id="cb10-79"><a href="#cb10-79" tabindex="-1"></a>s3_icer</span>
+<span id="cb10-80"><a href="#cb10-80" tabindex="-1"></a><span class="co">#&gt; [1] 149781.9</span></span></code></pre></div>
+<p>Under scenario 3, the new intervention has an incremental
+cost-effectiveness of $149,782 per QALY (incremental costs of
+$78,010,854, incremental QALYs of 521 from a cohort comprising 992
+patients).</p>
+</div>
+<div id="scenario-4-dynamic-pricing-and-uptake" class="section level3">
+<h3>Scenario 4: Dynamic pricing and uptake</h3>
+<p>The costs of drug acquisition in each arm differ in Scenario 4 from
+Scenario 3 through applying the relevant dynamic price index
+(<code>prices_dyn_soc</code> and <code>prices_dyn_new</code>). Otherwise
+costs and QALYs are unchanged from Scenario 3.</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a><span class="co"># SOC, costs other than drug acquisition are unchanged</span></span>
+<span id="cb11-2"><a href="#cb11-2" tabindex="-1"></a>s4_soc_othcost <span class="ot">&lt;-</span> s3_soc_othcost</span>
+<span id="cb11-3"><a href="#cb11-3" tabindex="-1"></a></span>
+<span id="cb11-4"><a href="#cb11-4" tabindex="-1"></a><span class="co"># SoC, drug acquisition costs</span></span>
+<span id="cb11-5"><a href="#cb11-5" tabindex="-1"></a>s4_soc_daqcost <span class="ot">&lt;-</span> dynamicpv<span class="sc">::</span><span class="fu">dynpv</span>(</span>
+<span id="cb11-6"><a href="#cb11-6" tabindex="-1"></a>    <span class="at">uptakes =</span> uptake_multi,</span>
+<span id="cb11-7"><a href="#cb11-7" tabindex="-1"></a>    <span class="at">payoffs =</span> hemout_soc<span class="sc">$</span>cost_daq_soc_rup,</span>
+<span id="cb11-8"><a href="#cb11-8" tabindex="-1"></a>    <span class="at">prices =</span> prices_dyn_soc,</span>
+<span id="cb11-9"><a href="#cb11-9" tabindex="-1"></a>    <span class="at">discrate =</span> nomdisc_cycle</span>
+<span id="cb11-10"><a href="#cb11-10" tabindex="-1"></a>    )</span>
+<span id="cb11-11"><a href="#cb11-11" tabindex="-1"></a></span>
+<span id="cb11-12"><a href="#cb11-12" tabindex="-1"></a><span class="co"># SoC, total costs</span></span>
+<span id="cb11-13"><a href="#cb11-13" tabindex="-1"></a>s4_soc_cost <span class="ot">&lt;-</span> s4_soc_daqcost <span class="sc">+</span> s4_soc_othcost</span>
+<span id="cb11-14"><a href="#cb11-14" tabindex="-1"></a></span>
+<span id="cb11-15"><a href="#cb11-15" tabindex="-1"></a><span class="co"># SoC, QALYs are unchanged</span></span>
+<span id="cb11-16"><a href="#cb11-16" tabindex="-1"></a>s4_soc_qaly <span class="ot">&lt;-</span> s3_soc_qaly</span>
+<span id="cb11-17"><a href="#cb11-17" tabindex="-1"></a></span>
+<span id="cb11-18"><a href="#cb11-18" tabindex="-1"></a><span class="co"># New intervention, costs other than drug acquisition are unchanged</span></span>
+<span id="cb11-19"><a href="#cb11-19" tabindex="-1"></a>s4_new_othcost <span class="ot">&lt;-</span> s3_new_othcost</span>
+<span id="cb11-20"><a href="#cb11-20" tabindex="-1"></a></span>
+<span id="cb11-21"><a href="#cb11-21" tabindex="-1"></a><span class="co"># New intervention, drug acquisition costs</span></span>
+<span id="cb11-22"><a href="#cb11-22" tabindex="-1"></a>s4_new_daqcost <span class="ot">&lt;-</span> dynamicpv<span class="sc">::</span><span class="fu">dynpv</span>(</span>
+<span id="cb11-23"><a href="#cb11-23" tabindex="-1"></a>    <span class="at">uptakes =</span> uptake_multi,</span>
+<span id="cb11-24"><a href="#cb11-24" tabindex="-1"></a>    <span class="at">payoffs =</span> hemout_new<span class="sc">$</span>cost_daq_new_rup,</span>
+<span id="cb11-25"><a href="#cb11-25" tabindex="-1"></a>    <span class="at">prices =</span> prices_dyn_new,</span>
+<span id="cb11-26"><a href="#cb11-26" tabindex="-1"></a>    <span class="at">discrate =</span> nomdisc_cycle</span>
+<span id="cb11-27"><a href="#cb11-27" tabindex="-1"></a>    )</span>
+<span id="cb11-28"><a href="#cb11-28" tabindex="-1"></a></span>
+<span id="cb11-29"><a href="#cb11-29" tabindex="-1"></a><span class="co"># New intervention, total costs</span></span>
+<span id="cb11-30"><a href="#cb11-30" tabindex="-1"></a>s4_new_cost <span class="ot">&lt;-</span> s4_new_daqcost <span class="sc">+</span> s4_new_othcost</span>
+<span id="cb11-31"><a href="#cb11-31" tabindex="-1"></a></span>
+<span id="cb11-32"><a href="#cb11-32" tabindex="-1"></a><span class="co"># New intervention, QALYs</span></span>
+<span id="cb11-33"><a href="#cb11-33" tabindex="-1"></a>s4_new_qaly <span class="ot">&lt;-</span> s3_new_qaly</span>
+<span id="cb11-34"><a href="#cb11-34" tabindex="-1"></a></span>
+<span id="cb11-35"><a href="#cb11-35" tabindex="-1"></a><span class="co"># Incremental costs</span></span>
+<span id="cb11-36"><a href="#cb11-36" tabindex="-1"></a>s4_icost <span class="ot">&lt;-</span> s4_new_cost <span class="sc">-</span> s4_soc_cost</span>
+<span id="cb11-37"><a href="#cb11-37" tabindex="-1"></a></span>
+<span id="cb11-38"><a href="#cb11-38" tabindex="-1"></a><span class="fu">summary</span>(s4_icost)</span>
+<span id="cb11-39"><a href="#cb11-39" tabindex="-1"></a><span class="co">#&gt; Summary of Dynamic Pricing and Uptake</span></span>
+<span id="cb11-40"><a href="#cb11-40" tabindex="-1"></a><span class="co">#&gt;      Number of cohorts:             1044 </span></span>
+<span id="cb11-41"><a href="#cb11-41" tabindex="-1"></a><span class="co">#&gt;      Number of times:               1 </span></span>
+<span id="cb11-42"><a href="#cb11-42" tabindex="-1"></a><span class="co">#&gt;      Total uptake:                  0 </span></span>
+<span id="cb11-43"><a href="#cb11-43" tabindex="-1"></a><span class="co">#&gt;      Total present value:           49255066 </span></span>
+<span id="cb11-44"><a href="#cb11-44" tabindex="-1"></a><span class="co">#&gt;      Mean present value:            Inf</span></span>
+<span id="cb11-45"><a href="#cb11-45" tabindex="-1"></a></span>
+<span id="cb11-46"><a href="#cb11-46" tabindex="-1"></a><span class="co"># Incremental QALYs</span></span>
+<span id="cb11-47"><a href="#cb11-47" tabindex="-1"></a>s4_iqaly <span class="ot">&lt;-</span> s4_new_qaly <span class="sc">-</span> s4_soc_qaly</span>
+<span id="cb11-48"><a href="#cb11-48" tabindex="-1"></a></span>
+<span id="cb11-49"><a href="#cb11-49" tabindex="-1"></a><span class="fu">summary</span>(s4_iqaly)</span>
+<span id="cb11-50"><a href="#cb11-50" tabindex="-1"></a><span class="co">#&gt; Summary of Dynamic Pricing and Uptake</span></span>
+<span id="cb11-51"><a href="#cb11-51" tabindex="-1"></a><span class="co">#&gt;      Number of cohorts:             1044 </span></span>
+<span id="cb11-52"><a href="#cb11-52" tabindex="-1"></a><span class="co">#&gt;      Number of times:               1 </span></span>
+<span id="cb11-53"><a href="#cb11-53" tabindex="-1"></a><span class="co">#&gt;      Total uptake:                  0 </span></span>
+<span id="cb11-54"><a href="#cb11-54" tabindex="-1"></a><span class="co">#&gt;      Total present value:           520.8296 </span></span>
+<span id="cb11-55"><a href="#cb11-55" tabindex="-1"></a><span class="co">#&gt;      Mean present value:            Inf</span></span>
+<span id="cb11-56"><a href="#cb11-56" tabindex="-1"></a></span>
+<span id="cb11-57"><a href="#cb11-57" tabindex="-1"></a><span class="co"># ICER</span></span>
+<span id="cb11-58"><a href="#cb11-58" tabindex="-1"></a>s4_icer <span class="ot">&lt;-</span> <span class="fu">total</span>(s4_icost) <span class="sc">/</span> <span class="fu">total</span>(s4_iqaly)</span>
+<span id="cb11-59"><a href="#cb11-59" tabindex="-1"></a>s4_icer</span>
+<span id="cb11-60"><a href="#cb11-60" tabindex="-1"></a><span class="co">#&gt; [1] 94570.4</span></span></code></pre></div>
+<p>Under scenario 4, the new intervention has an incremental
+cost-effectiveness of $94,570 per QALY (incremental costs of
+$49,255,066, incremental QALYs of 521 from a cohort comprising 992
+patients).</p>
+</div>
+<div id="summary-of-results" class="section level3">
+<h3>Summary of results</h3>
+<p>Total costs and QALYs for each scenario are summarized in the table
+below. The results above are skewed by the fact that some scenarios
+represent more than one patient cohort. Presenting results per patient,
+allows easier comparison between the scenarios.</p>
+<table>
+<caption>Cost-effectiveness model results by scenario</caption>
+<thead>
+<tr class="header">
+<th align="left"></th>
+<th align="left"></th>
+<th>Scenario 1</th>
+<th>Scenario 2</th>
+<th>Scenario 3</th>
+<th>Scenario 4</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Dynamic pricing?</td>
+<td align="left"></td>
+<td>No</td>
+<td>Yes</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td align="left">Dynamic uptake?</td>
+<td align="left"></td>
+<td>No</td>
+<td>No</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td align="left">Cohort size</td>
+<td align="left"></td>
+<td>1</td>
+<td>1</td>
+<td>992</td>
+<td>992</td>
+</tr>
+<tr class="even">
+<td align="left">Total costs (cohort)</td>
+<td align="left"></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td align="left"></td>
+<td align="left">New intervention</td>
+<td>194,157</td>
+<td>191,248</td>
+<td>129,401,743</td>
+<td>91,698,157</td>
+</tr>
+<tr class="even">
+<td align="left"></td>
+<td align="left">Standard of care</td>
+<td>77,123</td>
+<td>76,428</td>
+<td>51,390,888</td>
+<td>42,443,090</td>
+</tr>
+<tr class="odd">
+<td align="left"></td>
+<td align="left">Incremental</td>
+<td>117,034</td>
+<td>114,820</td>
+<td>78,010,854</td>
+<td>49,255,066</td>
+</tr>
+<tr class="even">
+<td align="left">Total costs (per patient)</td>
+<td align="left"></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td align="left"></td>
+<td align="left">New intervention</td>
+<td>194,157</td>
+<td>191,248</td>
+<td>130,380</td>
+<td>92,391</td>
+</tr>
+<tr class="even">
+<td align="left"></td>
+<td align="left">Standard of care</td>
+<td>77,123</td>
+<td>76,428</td>
+<td>51,779</td>
+<td>42,764</td>
+</tr>
+<tr class="odd">
+<td align="left"></td>
+<td align="left">Incremental</td>
+<td>117,034</td>
+<td>114,820</td>
+<td>78,600</td>
+<td>49,627</td>
+</tr>
+<tr class="even">
+<td align="left">Total QALYs (cohort)</td>
+<td align="left"></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td align="left"></td>
+<td align="left">New intervention</td>
+<td>2.08</td>
+<td>2.08</td>
+<td>1,309</td>
+<td>1,309</td>
+</tr>
+<tr class="even">
+<td align="left"></td>
+<td align="left">Standard of care</td>
+<td>1.154</td>
+<td>1.154</td>
+<td>788</td>
+<td>788</td>
+</tr>
+<tr class="odd">
+<td align="left"></td>
+<td align="left">Incremental</td>
+<td>0.926</td>
+<td>0.926</td>
+<td>521</td>
+<td>521</td>
+</tr>
+<tr class="even">
+<td align="left">Total QALYs (per patient)</td>
+<td align="left"></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td align="left"></td>
+<td align="left">New intervention</td>
+<td>2.08</td>
+<td>2.08</td>
+<td>1.319</td>
+<td>1.319</td>
+</tr>
+<tr class="even">
+<td align="left"></td>
+<td align="left">Standard of care</td>
+<td>1.154</td>
+<td>1.154</td>
+<td>0.794</td>
+<td>0.794</td>
+</tr>
+<tr class="odd">
+<td align="left"></td>
+<td align="left">Incremental</td>
+<td>0.926</td>
+<td>0.926</td>
+<td>0.525</td>
+<td>0.525</td>
+</tr>
+<tr class="even">
+<td align="left">ICER</td>
+<td align="left"></td>
+<td>126,451</td>
+<td>124,059</td>
+<td>149,782</td>
+<td>94,570</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="future-single-cohort-icer" class="section level2">
+<h2>Future single cohort ICER</h2>
+<p>The table above presents the cost-effectiveness results as of the
+date of calculation, 2025-09-01. However, it is interesting to explore
+how the ICER will change over time, given the expected evolution of
+prices. We use <code>dynamicpv::futurepv()</code> to calculate present
+values at future times. This function is a wrapper for
+<code>dynamicpv::dynpv()</code>. This is the single cohort ICER (no
+dynamic uptake) but with dynamic pricing, so corresponds with Scenario 2
+from earlier.</p>
+<p>First, we calculate the costs at each time of interest. Then we
+calculate the ICER, given the incremental QALYs we have already observed
+- and which are immune from pricing effects.</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" tabindex="-1"></a><span class="co"># Times at which to plot ICER</span></span>
+<span id="cb12-2"><a href="#cb12-2" tabindex="-1"></a>gtimes <span class="ot">&lt;-</span> <span class="fu">round</span>((<span class="dv">0</span><span class="sc">:</span>(<span class="dv">2</span><span class="sc">*</span>thoz))<span class="sc">/</span>cycle_years<span class="sc">/</span><span class="dv">2</span>)</span>
+<span id="cb12-3"><a href="#cb12-3" tabindex="-1"></a><span class="co"># SOC drug acquisition costs</span></span>
+<span id="cb12-4"><a href="#cb12-4" tabindex="-1"></a>gc_soc_daq <span class="ot">&lt;-</span> gtimes <span class="sc">|&gt;</span></span>
+<span id="cb12-5"><a href="#cb12-5" tabindex="-1"></a>    purrr<span class="sc">::</span><span class="fu">map_vec</span>(\(l) <span class="fu">mean</span>(<span class="fu">futurepv</span>(</span>
+<span id="cb12-6"><a href="#cb12-6" tabindex="-1"></a>        <span class="at">tzero =</span> l,</span>
+<span id="cb12-7"><a href="#cb12-7" tabindex="-1"></a>        <span class="at">payoffs =</span> hemout_soc<span class="sc">$</span>cost_daq_soc_rup,</span>
+<span id="cb12-8"><a href="#cb12-8" tabindex="-1"></a>        <span class="at">prices =</span> prices_dyn_soc,</span>
+<span id="cb12-9"><a href="#cb12-9" tabindex="-1"></a>        <span class="at">discrate =</span> nomdisc_cycle</span>
+<span id="cb12-10"><a href="#cb12-10" tabindex="-1"></a>    ))</span>
+<span id="cb12-11"><a href="#cb12-11" tabindex="-1"></a>)</span>
+<span id="cb12-12"><a href="#cb12-12" tabindex="-1"></a><span class="co"># SOC other costs</span></span>
+<span id="cb12-13"><a href="#cb12-13" tabindex="-1"></a>gc_soc_oth <span class="ot">&lt;-</span> gtimes <span class="sc">|&gt;</span></span>
+<span id="cb12-14"><a href="#cb12-14" tabindex="-1"></a>    purrr<span class="sc">::</span><span class="fu">map_vec</span>(\(l) <span class="fu">mean</span>(<span class="fu">futurepv</span>(</span>
+<span id="cb12-15"><a href="#cb12-15" tabindex="-1"></a>        <span class="at">tzero =</span> l,</span>
+<span id="cb12-16"><a href="#cb12-16" tabindex="-1"></a>        <span class="at">payoffs =</span> hemout_soc<span class="sc">$</span>cost_nondaq_rup,</span>
+<span id="cb12-17"><a href="#cb12-17" tabindex="-1"></a>        <span class="at">prices =</span> prices_oth,</span>
+<span id="cb12-18"><a href="#cb12-18" tabindex="-1"></a>        <span class="at">discrate =</span> nomdisc_cycle</span>
+<span id="cb12-19"><a href="#cb12-19" tabindex="-1"></a>    ))</span>
+<span id="cb12-20"><a href="#cb12-20" tabindex="-1"></a>)</span>
+<span id="cb12-21"><a href="#cb12-21" tabindex="-1"></a><span class="co"># New drug acquisition costs</span></span>
+<span id="cb12-22"><a href="#cb12-22" tabindex="-1"></a>gc_new_daq <span class="ot">&lt;-</span> gtimes <span class="sc">|&gt;</span></span>
+<span id="cb12-23"><a href="#cb12-23" tabindex="-1"></a>    purrr<span class="sc">::</span><span class="fu">map_vec</span>(\(l) <span class="fu">mean</span>(<span class="fu">futurepv</span>(</span>
+<span id="cb12-24"><a href="#cb12-24" tabindex="-1"></a>        <span class="at">tzero =</span> l,</span>
+<span id="cb12-25"><a href="#cb12-25" tabindex="-1"></a>        <span class="at">payoffs =</span> hemout_new<span class="sc">$</span>cost_daq_new_rup,</span>
+<span id="cb12-26"><a href="#cb12-26" tabindex="-1"></a>        <span class="at">prices =</span> prices_dyn_new,</span>
+<span id="cb12-27"><a href="#cb12-27" tabindex="-1"></a>        <span class="at">discrate =</span> nomdisc_cycle</span>
+<span id="cb12-28"><a href="#cb12-28" tabindex="-1"></a>    ))</span>
+<span id="cb12-29"><a href="#cb12-29" tabindex="-1"></a>)</span>
+<span id="cb12-30"><a href="#cb12-30" tabindex="-1"></a><span class="co"># New other costs</span></span>
+<span id="cb12-31"><a href="#cb12-31" tabindex="-1"></a>gc_new_oth <span class="ot">&lt;-</span> gtimes <span class="sc">|&gt;</span></span>
+<span id="cb12-32"><a href="#cb12-32" tabindex="-1"></a>    purrr<span class="sc">::</span><span class="fu">map_vec</span>(\(l) <span class="fu">mean</span>(<span class="fu">futurepv</span>(</span>
+<span id="cb12-33"><a href="#cb12-33" tabindex="-1"></a>        <span class="at">tzero =</span> l,</span>
+<span id="cb12-34"><a href="#cb12-34" tabindex="-1"></a>        <span class="at">payoffs =</span> hemout_new<span class="sc">$</span>cost_nondaq_rup,</span>
+<span id="cb12-35"><a href="#cb12-35" tabindex="-1"></a>        <span class="at">prices =</span> prices_oth,</span>
+<span id="cb12-36"><a href="#cb12-36" tabindex="-1"></a>        <span class="at">discrate =</span> nomdisc_cycle</span>
+<span id="cb12-37"><a href="#cb12-37" tabindex="-1"></a>    ))</span>
+<span id="cb12-38"><a href="#cb12-38" tabindex="-1"></a>)</span>
+<span id="cb12-39"><a href="#cb12-39" tabindex="-1"></a><span class="co"># Combine in a tibble</span></span>
+<span id="cb12-40"><a href="#cb12-40" tabindex="-1"></a>ds <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb12-41"><a href="#cb12-41" tabindex="-1"></a>    <span class="co"># Time in weeks and years</span></span>
+<span id="cb12-42"><a href="#cb12-42" tabindex="-1"></a>    <span class="at">time_weeks =</span> gtimes,</span>
+<span id="cb12-43"><a href="#cb12-43" tabindex="-1"></a>    <span class="at">time_years =</span> time_weeks <span class="sc">*</span> cycle_years,</span>
+<span id="cb12-44"><a href="#cb12-44" tabindex="-1"></a>    <span class="co"># Evaluation date</span></span>
+<span id="cb12-45"><a href="#cb12-45" tabindex="-1"></a>    <span class="at">evaldate =</span> doc <span class="sc">+</span> time_weeks <span class="sc">*</span> <span class="dv">7</span>,</span>
+<span id="cb12-46"><a href="#cb12-46" tabindex="-1"></a>    <span class="co"># Price/inflation index</span></span>
+<span id="cb12-47"><a href="#cb12-47" tabindex="-1"></a>    <span class="at">pinfl =</span> prices_oth[gtimes <span class="sc">+</span> <span class="dv">1</span>],</span>
+<span id="cb12-48"><a href="#cb12-48" tabindex="-1"></a>    <span class="co"># Total costs for each intervention</span></span>
+<span id="cb12-49"><a href="#cb12-49" tabindex="-1"></a>    <span class="at">totcost_new =</span> gc_new_daq <span class="sc">+</span> gc_new_oth,</span>
+<span id="cb12-50"><a href="#cb12-50" tabindex="-1"></a>    <span class="at">totcost_soc =</span> gc_soc_daq <span class="sc">+</span> gc_soc_oth,</span>
+<span id="cb12-51"><a href="#cb12-51" tabindex="-1"></a>    <span class="co"># Scenario 1/2 QALYs</span></span>
+<span id="cb12-52"><a href="#cb12-52" tabindex="-1"></a>    <span class="at">qaly_soc =</span> <span class="fu">total</span>(s1_soc_qaly),</span>
+<span id="cb12-53"><a href="#cb12-53" tabindex="-1"></a>    <span class="at">qaly_new =</span> <span class="fu">total</span>(s1_new_qaly)</span>
+<span id="cb12-54"><a href="#cb12-54" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb12-55"><a href="#cb12-55" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb12-56"><a href="#cb12-56" tabindex="-1"></a>    <span class="co"># Incremental cost and QALYs</span></span>
+<span id="cb12-57"><a href="#cb12-57" tabindex="-1"></a>    <span class="at">icost =</span> totcost_new<span class="sc">-</span>totcost_soc,</span>
+<span id="cb12-58"><a href="#cb12-58" tabindex="-1"></a>    <span class="at">iqaly =</span> qaly_new<span class="sc">-</span>qaly_soc,</span>
+<span id="cb12-59"><a href="#cb12-59" tabindex="-1"></a>    <span class="co"># Nominal ICER, and real (inflation adjusted) ICER</span></span>
+<span id="cb12-60"><a href="#cb12-60" tabindex="-1"></a>    <span class="at">Nominal =</span> icost<span class="sc">/</span>iqaly,</span>
+<span id="cb12-61"><a href="#cb12-61" tabindex="-1"></a>    <span class="at">Real =</span> Nominal <span class="sc">/</span> pinfl</span>
+<span id="cb12-62"><a href="#cb12-62" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb12-63"><a href="#cb12-63" tabindex="-1"></a>  <span class="co"># Pivot to long so can be used in a graphic</span></span>
+<span id="cb12-64"><a href="#cb12-64" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(</span>
+<span id="cb12-65"><a href="#cb12-65" tabindex="-1"></a>    <span class="at">cols =</span> <span class="fu">c</span>(<span class="st">&quot;Nominal&quot;</span>, <span class="st">&quot;Real&quot;</span>),</span>
+<span id="cb12-66"><a href="#cb12-66" tabindex="-1"></a>    <span class="at">names_to =</span> <span class="st">&quot;Type&quot;</span>,</span>
+<span id="cb12-67"><a href="#cb12-67" tabindex="-1"></a>    <span class="at">values_to =</span> <span class="st">&quot;ICER&quot;</span></span>
+<span id="cb12-68"><a href="#cb12-68" tabindex="-1"></a>  )</span></code></pre></div>
+<p>We should check at this point that the ICER we are starting at
+($124,059) matches the scenario 2 ICER from earlier ($124,059).</p>
+<p>The following plot shows the nominal ICER calculated at different
+times, given the pricing, LoE and other assumptions. The horizontal
+dotted line confirms that the initial ICER matches the value from
+Scenario 2. The vertical dashed lines mark the timings of the LoEs of
+first the standard of care, and then the new treatment.</p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" tabindex="-1"></a><span class="co"># Plot real and nominal present value over time</span></span>
+<span id="cb13-2"><a href="#cb13-2" tabindex="-1"></a><span class="fu">ggplot</span>(ds,</span>
+<span id="cb13-3"><a href="#cb13-3" tabindex="-1"></a>  <span class="fu">aes</span>(<span class="at">x =</span> evaldate, <span class="at">y =</span> ICER, <span class="at">color=</span>Type)) <span class="sc">+</span></span>
+<span id="cb13-4"><a href="#cb13-4" tabindex="-1"></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb13-5"><a href="#cb13-5" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Evaluation date&quot;</span>) <span class="sc">+</span></span>
+<span id="cb13-6"><a href="#cb13-6" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> ds<span class="sc">$</span>ICER[<span class="dv">1</span>], <span class="at">linetype=</span><span class="st">&#39;dotted&#39;</span>) <span class="sc">+</span></span>
+<span id="cb13-7"><a href="#cb13-7" tabindex="-1"></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> loe_new_start, <span class="at">linetype=</span><span class="st">&#39;dashed&#39;</span>) <span class="sc">+</span></span>
+<span id="cb13-8"><a href="#cb13-8" tabindex="-1"></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> loe_soc_start, <span class="at">linetype=</span><span class="st">&#39;dashed&#39;</span>) <span class="sc">+</span></span>
+<span id="cb13-9"><a href="#cb13-9" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(</span>
+<span id="cb13-10"><a href="#cb13-10" tabindex="-1"></a>    <span class="at">labels =</span> scales<span class="sc">::</span>comma,</span>
+<span id="cb13-11"><a href="#cb13-11" tabindex="-1"></a>    <span class="at">limits=</span><span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">150000</span>)</span>
+<span id="cb13-12"><a href="#cb13-12" tabindex="-1"></a>    )</span></code></pre></div>
+<p><img role="img" src="data:image/png;base64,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" /><!-- --></p>
+</div>
+<div id="discussion" class="section level2">
+<h2>Discussion</h2>
+<p>The findings for this example model are as follows:</p>
+<ul>
+<li><p>The effect of assuming dynamic pricing rather than flat pricing
+over time is shown in the difference between results of scenarios 1 and
+2. Scenario 1 assumed no increases in drug acquisition costs, but
+inflationary increases in other costs. Scenario 2 additionally assumed
+drug prices of the new intervention and SoC comparator would be eroded
+due to losses of exclusivity. This has a modest impact on costs per
+patient of the new intervention (reducing from $194,157 to $191,248).
+Accordingly the ICER reduces from $126,451 to $124,059 per
+QALY.</p></li>
+<li><p>The effect of modeling uptake dynamically rather than just the
+current cohort of patients is shown in the difference between results of
+scenarios 1 and 3. Dynamic modeling of uptake has the effect of
+weighting the costs and QALYs per patient in scenario 3 towards a later
+cohort of patients, where the accumulation of costs and QALYs over the
+time remaining in the payer’s 20 year time horizon will be less. The
+incremental costs per patient reduced from $194,157 in scenario 1 to
+$130,380 in scenario 3, whereas the incremental QALYs reduced from 2.08
+to 1.319 per patient. Overall, the ICER increased from $126,451 to
+$149,782 per QALY.</p></li>
+<li><p>The effects of dynamic pricing and dynamic uptake are extremely
+synergistic. Scenario 4 illustrates the effects of both dynamic pricing
+and cohort modeling. The results per patient are identical to scenario
+3, except that the cost per patient of the new intervention reduces from
+$130,380 to $92,391, due to the impact of dynamic pricing. The ICER in
+this case is reduced considerably to $94,570 per QALY.</p></li>
+<li><p>As shown in the Figure, the ICER increases a little at first, as
+we approach the LoE of the standard of care comparator. After all, a
+cheaper comparator will increase the incremental cost of the new
+treatment. However, this is soon dwarfed by the effect of the LoE of the
+new treatment, which occurs later. This reduces the ICER significantly
+as the LoE approaches. Thereafter, the ICER is constant in real terms
+(but increasing with price inflation in nominal terms).</p></li>
+</ul>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>

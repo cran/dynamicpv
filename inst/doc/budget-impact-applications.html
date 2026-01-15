@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>Budget Impact Applications</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+<style type="text/css">
+code {
+white-space: pre;
+}
+.sourceCode {
+overflow: visible;
+}
+</style>
+<style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">Budget Impact Applications</h1>
+
+
+
+<div id="introduction" class="section level2">
+<h2>Introduction</h2>
+<p>Our objective is to evaluate the budget impact of introducing a new
+intervention, assuming static or dynamic pricing. Uptake in budget
+impact models is already modeled in a dynamic fashion.</p>
+</div>
+<div id="methods-and-assumptions" class="section level2">
+<h2>Methods and Assumptions</h2>
+<div id="general-assumptions" class="section level3">
+<h3>General assumptions</h3>
+<p>Budget impact models conventionally have no discounting and a shorter
+time horizon than cost-effectiveness models, so we will use a time
+horizon of 5 years here and a discount rate of 0%. We will compute a
+budget impact model using current pricing (per convention) as well as by
+using dynamic pricing according to the assumptions previously set.</p>
+</div>
+<div id="dynamic-pricing" class="section level3">
+<h3>Dynamic pricing</h3>
+<p>To recap, we had the following assumptions concerning pricing, with a
+date of calculation of 2025-09-01.</p>
+<ul>
+<li>Costs are assumed to increases in line with general inflation (2.5%
+per year), except for effects on drug acquisition costs due to
+LoEs.</li>
+<li>The LoE for the SoC is assumed to occur first, at 2028-01-01, after
+which there is anticipated to be a 70% reduction in prices over one
+year.</li>
+<li>The new intervention has an LoE occuring three years later, at
+2031-01-01, after which there would be a 50% reduction in prices over
+one year.</li>
+</ul>
+</div>
+<div id="dynamic-uptake" class="section level3">
+<h3>Dynamic uptake</h3>
+<p>We had the following assumptions concerning patient uptake.</p>
+<ul>
+<li>Only newly incident patients with the cancer being modeled would be
+eligible for the new treatment. Existing/prevalent patients with the
+condition would not be eligible.</li>
+<li>The disease incidence is 1 patient per week.</li>
+<li>Among these patients, were the new intervention to be made
+available, uptake of the new intervention would be expected to rise
+linearly from 0% to 100% after 2 years.</li>
+</ul>
+</div>
+</div>
+<div id="implementation" class="section level2">
+<h2>Implementation</h2>
+<div id="set-up" class="section level3">
+<h3>Set-up</h3>
+<p>First we load the packages necessary for this vignette.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a><span class="fu">library</span>(lubridate)</span>
+<span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a><span class="fu">library</span>(heemod)</span>
+<span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a><span class="fu">library</span>(dynamicpv)</span></code></pre></div>
+<p>The underlying health economic model is built as described in
+<code>vignette(&quot;cost-effectiveness-applications&quot;)</code>. We require
+additional coding for the budget impact evaluation.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a><span class="co"># BIM settings</span></span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a>bi_horizon_yrs <span class="ot">&lt;-</span> <span class="dv">5</span></span>
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a>bi_horizon_wks <span class="ot">&lt;-</span> <span class="fu">round</span>(bi_horizon_yrs <span class="sc">/</span> cycle_years)</span>
+<span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a>bi_discount <span class="ot">&lt;-</span> <span class="dv">0</span></span>
+<span id="cb2-5"><a href="#cb2-5" tabindex="-1"></a></span>
+<span id="cb2-6"><a href="#cb2-6" tabindex="-1"></a><span class="co"># Newly eligible patients</span></span>
+<span id="cb2-7"><a href="#cb2-7" tabindex="-1"></a>newly_eligible <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="dv">1</span>, Ncycles)</span>
+<span id="cb2-8"><a href="#cb2-8" tabindex="-1"></a></span>
+<span id="cb2-9"><a href="#cb2-9" tabindex="-1"></a><span class="co"># Time for uptake to occur</span></span>
+<span id="cb2-10"><a href="#cb2-10" tabindex="-1"></a>uptake_years <span class="ot">&lt;-</span> <span class="dv">2</span></span>
+<span id="cb2-11"><a href="#cb2-11" tabindex="-1"></a>uptake_weeks <span class="ot">&lt;-</span> <span class="fu">round</span>(uptake_years <span class="sc">/</span> cycle_years)</span>
+<span id="cb2-12"><a href="#cb2-12" tabindex="-1"></a></span>
+<span id="cb2-13"><a href="#cb2-13" tabindex="-1"></a><span class="co"># Market share of new intervention</span></span>
+<span id="cb2-14"><a href="#cb2-14" tabindex="-1"></a>share_multi <span class="ot">&lt;-</span> <span class="fu">c</span>((<span class="dv">1</span><span class="sc">:</span>uptake_weeks)<span class="sc">/</span>uptake_weeks, <span class="fu">rep</span>(<span class="dv">1</span>, Ncycles<span class="sc">-</span>uptake_weeks))</span>
+<span id="cb2-15"><a href="#cb2-15" tabindex="-1"></a></span>
+<span id="cb2-16"><a href="#cb2-16" tabindex="-1"></a><span class="co"># Newly eligible patients receiving each intervention, &quot;world with&quot;</span></span>
+<span id="cb2-17"><a href="#cb2-17" tabindex="-1"></a>uptake_new <span class="ot">&lt;-</span> newly_eligible <span class="sc">*</span> share_multi</span>
+<span id="cb2-18"><a href="#cb2-18" tabindex="-1"></a>uptake_soc <span class="ot">&lt;-</span> newly_eligible <span class="sc">-</span> uptake_new</span></code></pre></div>
+</div>
+</div>
+<div id="results" class="section level2">
+<h2>Results</h2>
+<div id="static-prices" class="section level3">
+<h3>Static prices</h3>
+<p>First we consider static prices, i.e. we assume the prices of
+existing resources remain unchanged from now in the horizon of the
+budget impact model. Let us use that function to calculate budgetary
+costs for the world without the new intervention.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a><span class="co"># World without new intervention</span></span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a><span class="co"># SoC, drug acquisition costs</span></span>
+<span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a>wout1_soc_daqcost <span class="ot">&lt;-</span> <span class="fu">dynpv</span>(</span>
+<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a>    <span class="at">uptakes =</span> newly_eligible,</span>
+<span id="cb3-6"><a href="#cb3-6" tabindex="-1"></a>    <span class="at">payoffs =</span> hemout_soc<span class="sc">$</span>cost_daq_soc_rup,</span>
+<span id="cb3-7"><a href="#cb3-7" tabindex="-1"></a>    <span class="at">horizon =</span> bi_horizon_wks,</span>
+<span id="cb3-8"><a href="#cb3-8" tabindex="-1"></a>    <span class="at">prices =</span> prices_static,</span>
+<span id="cb3-9"><a href="#cb3-9" tabindex="-1"></a>    <span class="at">discrate =</span> bi_discount</span>
+<span id="cb3-10"><a href="#cb3-10" tabindex="-1"></a>    )</span>
+<span id="cb3-11"><a href="#cb3-11" tabindex="-1"></a></span>
+<span id="cb3-12"><a href="#cb3-12" tabindex="-1"></a><span class="co"># SoC, other costs</span></span>
+<span id="cb3-13"><a href="#cb3-13" tabindex="-1"></a>wout1_soc_othcost <span class="ot">&lt;-</span> <span class="fu">dynpv</span>(</span>
+<span id="cb3-14"><a href="#cb3-14" tabindex="-1"></a>    <span class="at">uptakes =</span> newly_eligible,</span>
+<span id="cb3-15"><a href="#cb3-15" tabindex="-1"></a>    <span class="at">payoffs =</span> hemout_soc<span class="sc">$</span>cost_nondaq_rup,</span>
+<span id="cb3-16"><a href="#cb3-16" tabindex="-1"></a>    <span class="at">horizon =</span> bi_horizon_wks,</span>
+<span id="cb3-17"><a href="#cb3-17" tabindex="-1"></a>    <span class="at">prices =</span> prices_static,</span>
+<span id="cb3-18"><a href="#cb3-18" tabindex="-1"></a>    <span class="at">discrate =</span> bi_discount</span>
+<span id="cb3-19"><a href="#cb3-19" tabindex="-1"></a>    )</span>
+<span id="cb3-20"><a href="#cb3-20" tabindex="-1"></a></span>
+<span id="cb3-21"><a href="#cb3-21" tabindex="-1"></a><span class="co"># Total budgetary costs</span></span>
+<span id="cb3-22"><a href="#cb3-22" tabindex="-1"></a>budget_wout1 <span class="ot">&lt;-</span> budget_wout1_soc <span class="ot">&lt;-</span> wout1_soc_daqcost <span class="sc">+</span> wout1_soc_othcost</span></code></pre></div>
+<p>The total budgetary costs in the world without are $12,923,366 in
+respect of 522 patients.</p>
+<p>Let us now calculate the budgetary costs in the world with the new
+intervention.</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a><span class="co"># World with</span></span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a><span class="co"># SoC, drug acquisition costs</span></span>
+<span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a>with1_soc_daqcost <span class="ot">&lt;-</span> <span class="fu">dynpv</span>(</span>
+<span id="cb4-5"><a href="#cb4-5" tabindex="-1"></a>    <span class="at">uptakes =</span> uptake_soc,</span>
+<span id="cb4-6"><a href="#cb4-6" tabindex="-1"></a>    <span class="at">payoffs =</span> hemout_soc<span class="sc">$</span>cost_daq_soc_rup,</span>
+<span id="cb4-7"><a href="#cb4-7" tabindex="-1"></a>    <span class="at">horizon =</span> bi_horizon_wks,</span>
+<span id="cb4-8"><a href="#cb4-8" tabindex="-1"></a>    <span class="at">prices =</span> prices_static,</span>
+<span id="cb4-9"><a href="#cb4-9" tabindex="-1"></a>    <span class="at">discrate =</span> bi_discount</span>
+<span id="cb4-10"><a href="#cb4-10" tabindex="-1"></a>    )</span>
+<span id="cb4-11"><a href="#cb4-11" tabindex="-1"></a></span>
+<span id="cb4-12"><a href="#cb4-12" tabindex="-1"></a><span class="co"># SoC, other costs</span></span>
+<span id="cb4-13"><a href="#cb4-13" tabindex="-1"></a>with1_soc_othcost <span class="ot">&lt;-</span> <span class="fu">dynpv</span>(</span>
+<span id="cb4-14"><a href="#cb4-14" tabindex="-1"></a>    <span class="at">uptakes =</span> uptake_soc,</span>
+<span id="cb4-15"><a href="#cb4-15" tabindex="-1"></a>    <span class="at">payoffs =</span> hemout_soc<span class="sc">$</span>cost_nondaq_rup,</span>
+<span id="cb4-16"><a href="#cb4-16" tabindex="-1"></a>    <span class="at">horizon =</span> bi_horizon_wks,</span>
+<span id="cb4-17"><a href="#cb4-17" tabindex="-1"></a>    <span class="at">prices =</span> prices_static,</span>
+<span id="cb4-18"><a href="#cb4-18" tabindex="-1"></a>    <span class="at">discrate =</span> bi_discount</span>
+<span id="cb4-19"><a href="#cb4-19" tabindex="-1"></a>    )</span>
+<span id="cb4-20"><a href="#cb4-20" tabindex="-1"></a></span>
+<span id="cb4-21"><a href="#cb4-21" tabindex="-1"></a><span class="co"># New intervention, drug acquisition costs</span></span>
+<span id="cb4-22"><a href="#cb4-22" tabindex="-1"></a>with1_new_daqcost <span class="ot">&lt;-</span> <span class="fu">dynpv</span>(</span>
+<span id="cb4-23"><a href="#cb4-23" tabindex="-1"></a>    <span class="at">uptakes =</span> uptake_new,</span>
+<span id="cb4-24"><a href="#cb4-24" tabindex="-1"></a>    <span class="at">payoffs =</span> hemout_new<span class="sc">$</span>cost_daq_new_rup,</span>
+<span id="cb4-25"><a href="#cb4-25" tabindex="-1"></a>    <span class="at">horizon =</span> bi_horizon_wks,</span>
+<span id="cb4-26"><a href="#cb4-26" tabindex="-1"></a>    <span class="at">prices =</span> prices_static,</span>
+<span id="cb4-27"><a href="#cb4-27" tabindex="-1"></a>    <span class="at">discrate =</span> bi_discount</span>
+<span id="cb4-28"><a href="#cb4-28" tabindex="-1"></a>    )</span>
+<span id="cb4-29"><a href="#cb4-29" tabindex="-1"></a></span>
+<span id="cb4-30"><a href="#cb4-30" tabindex="-1"></a><span class="co"># New intervention, other costs</span></span>
+<span id="cb4-31"><a href="#cb4-31" tabindex="-1"></a>with1_new_othcost <span class="ot">&lt;-</span> <span class="fu">dynpv</span>(</span>
+<span id="cb4-32"><a href="#cb4-32" tabindex="-1"></a>    <span class="at">uptakes =</span> uptake_new,</span>
+<span id="cb4-33"><a href="#cb4-33" tabindex="-1"></a>    <span class="at">payoffs =</span> hemout_new<span class="sc">$</span>cost_nondaq_rup,</span>
+<span id="cb4-34"><a href="#cb4-34" tabindex="-1"></a>    <span class="at">horizon =</span> bi_horizon_wks,</span>
+<span id="cb4-35"><a href="#cb4-35" tabindex="-1"></a>    <span class="at">prices =</span> prices_static,</span>
+<span id="cb4-36"><a href="#cb4-36" tabindex="-1"></a>    <span class="at">discrate =</span> bi_discount</span>
+<span id="cb4-37"><a href="#cb4-37" tabindex="-1"></a>    )</span>
+<span id="cb4-38"><a href="#cb4-38" tabindex="-1"></a></span>
+<span id="cb4-39"><a href="#cb4-39" tabindex="-1"></a><span class="co"># Total</span></span>
+<span id="cb4-40"><a href="#cb4-40" tabindex="-1"></a>budget_with1_soc <span class="ot">&lt;-</span> with1_soc_daqcost <span class="sc">+</span> with1_soc_othcost</span>
+<span id="cb4-41"><a href="#cb4-41" tabindex="-1"></a>budget_with1_new <span class="ot">&lt;-</span> with1_new_daqcost <span class="sc">+</span> with1_new_othcost</span>
+<span id="cb4-42"><a href="#cb4-42" tabindex="-1"></a>budget_with1 <span class="ot">&lt;-</span> budget_with1_soc <span class="sc">+</span> budget_with1_new</span>
+<span id="cb4-43"><a href="#cb4-43" tabindex="-1"></a><span class="co">#&gt; Warning in addprod(e1, e2, mult = 1): Uptake vectors differ in length</span></span></code></pre></div>
+<p>Note the warning provided by <code>dynamicpv</code>. This is because
+the uptake vector for SoC, when trimmed of zeroes after uptake stops,
+has a different (shorter) length than the uptake vector for the new
+intervention. The calculation is still correct. However, the function is
+flagging for the user the different uptake vectors being used for
+different present value calculations.</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a><span class="co"># The uptake vector for the new intervention is long</span></span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a><span class="fu">length</span>(<span class="fu">trim_vec</span>(uptake_new))</span>
+<span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a><span class="co">#&gt; [1] 1044</span></span>
+<span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a></span>
+<span id="cb5-5"><a href="#cb5-5" tabindex="-1"></a><span class="co"># The uptake vector for the SoC is short, once trimmed of excess zeros</span></span>
+<span id="cb5-6"><a href="#cb5-6" tabindex="-1"></a><span class="fu">length</span>(<span class="fu">trim_vec</span>(uptake_soc))</span>
+<span id="cb5-7"><a href="#cb5-7" tabindex="-1"></a><span class="co">#&gt; [1] 103</span></span></code></pre></div>
+<p>The budgetary costs in the world with the new intervention are
+$26,964,789, comprising $3,508,178 in respect of the costs of 103
+patients being treated with the SoC, and $23,456,610 in respect of the
+costs of 419 patients being treated with the SoC.</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a><span class="co"># Budget impact</span></span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a>bi1_soc <span class="ot">&lt;-</span> budget_with1_soc <span class="sc">-</span> budget_wout1_soc</span>
+<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a><span class="co">#&gt; Warning in addprod(e1, e2, mult = -1): Uptake vectors differ in length</span></span>
+<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a>bi1_new <span class="ot">&lt;-</span> budget_with1_new</span>
+<span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a>bi1 <span class="ot">&lt;-</span> budget_with1 <span class="sc">-</span> budget_wout1</span>
+<span id="cb6-6"><a href="#cb6-6" tabindex="-1"></a></span>
+<span id="cb6-7"><a href="#cb6-7" tabindex="-1"></a><span class="fu">summary</span>(bi1)</span>
+<span id="cb6-8"><a href="#cb6-8" tabindex="-1"></a><span class="co">#&gt; Summary of Dynamic Pricing and Uptake</span></span>
+<span id="cb6-9"><a href="#cb6-9" tabindex="-1"></a><span class="co">#&gt;      Number of cohorts:             261 </span></span>
+<span id="cb6-10"><a href="#cb6-10" tabindex="-1"></a><span class="co">#&gt;      Number of times:               1 </span></span>
+<span id="cb6-11"><a href="#cb6-11" tabindex="-1"></a><span class="co">#&gt;      Total uptake:                  0 </span></span>
+<span id="cb6-12"><a href="#cb6-12" tabindex="-1"></a><span class="co">#&gt;      Total present value:           14041423 </span></span>
+<span id="cb6-13"><a href="#cb6-13" tabindex="-1"></a><span class="co">#&gt;      Mean present value:            Inf</span></span></code></pre></div>
+<p>The total budget impact is $14,041,423, representing an increase of
+109%.</p>
+</div>
+<div id="dynamic-prices" class="section level3">
+<h3>Dynamic prices</h3>
+<p>Now let us recalculate the budget impact, assuming dynamic pricing in
+drug acquisition costs. This is simple with
+<code>dynamicpv()::dynpv()</code> because we just change the
+<code>prices</code> argument from <code>prices_static</code> to either
+<code>prices_dyn_soc</code> or <code>prices_dyn_new</code> for the drug
+acquisition costs. We will keep other costs unchanged.</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a><span class="co"># World without new intervention</span></span>
+<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a></span>
+<span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a><span class="co"># SoC, drug acquisition costs</span></span>
+<span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a>wout2_soc_daqcost <span class="ot">&lt;-</span> <span class="fu">dynpv</span>(</span>
+<span id="cb7-5"><a href="#cb7-5" tabindex="-1"></a>    <span class="at">uptakes =</span> newly_eligible,</span>
+<span id="cb7-6"><a href="#cb7-6" tabindex="-1"></a>    <span class="at">payoffs =</span> hemout_soc<span class="sc">$</span>cost_daq_soc_rup,</span>
+<span id="cb7-7"><a href="#cb7-7" tabindex="-1"></a>    <span class="at">horizon =</span> bi_horizon_wks,</span>
+<span id="cb7-8"><a href="#cb7-8" tabindex="-1"></a>    <span class="at">prices =</span> prices_dyn_soc,</span>
+<span id="cb7-9"><a href="#cb7-9" tabindex="-1"></a>    <span class="at">discrate =</span> bi_discount</span>
+<span id="cb7-10"><a href="#cb7-10" tabindex="-1"></a>    )</span>
+<span id="cb7-11"><a href="#cb7-11" tabindex="-1"></a></span>
+<span id="cb7-12"><a href="#cb7-12" tabindex="-1"></a><span class="co"># SoC, other costs - unchanged from static calculations</span></span>
+<span id="cb7-13"><a href="#cb7-13" tabindex="-1"></a>wout2_soc_othcost <span class="ot">&lt;-</span> wout1_soc_othcost</span>
+<span id="cb7-14"><a href="#cb7-14" tabindex="-1"></a></span>
+<span id="cb7-15"><a href="#cb7-15" tabindex="-1"></a><span class="co"># Total budgetary costs</span></span>
+<span id="cb7-16"><a href="#cb7-16" tabindex="-1"></a>budget_wout2 <span class="ot">&lt;-</span> budget_wout2_soc <span class="ot">&lt;-</span> wout2_soc_daqcost <span class="sc">+</span> wout2_soc_othcost</span></code></pre></div>
+<p>The total budgetary costs in the world without are $11,516,132 in
+respect of 522 patients.</p>
+<p>Let us now calculate the budgetary costs in the world with the new
+intervention.</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a><span class="co"># World with</span></span>
+<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a></span>
+<span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a><span class="co"># SoC, drug acquisition costs</span></span>
+<span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a>with2_soc_daqcost <span class="ot">&lt;-</span> <span class="fu">dynpv</span>(</span>
+<span id="cb8-5"><a href="#cb8-5" tabindex="-1"></a>    <span class="at">uptakes =</span> uptake_soc,</span>
+<span id="cb8-6"><a href="#cb8-6" tabindex="-1"></a>    <span class="at">payoffs =</span> hemout_soc<span class="sc">$</span>cost_daq_soc_rup,</span>
+<span id="cb8-7"><a href="#cb8-7" tabindex="-1"></a>    <span class="at">horizon =</span> bi_horizon_wks,</span>
+<span id="cb8-8"><a href="#cb8-8" tabindex="-1"></a>    <span class="at">prices =</span> prices_dyn_soc,</span>
+<span id="cb8-9"><a href="#cb8-9" tabindex="-1"></a>    <span class="at">discrate =</span> bi_discount</span>
+<span id="cb8-10"><a href="#cb8-10" tabindex="-1"></a>    )</span>
+<span id="cb8-11"><a href="#cb8-11" tabindex="-1"></a></span>
+<span id="cb8-12"><a href="#cb8-12" tabindex="-1"></a><span class="co"># SoC, other costs</span></span>
+<span id="cb8-13"><a href="#cb8-13" tabindex="-1"></a>with2_soc_othcost <span class="ot">&lt;-</span> with1_soc_othcost</span>
+<span id="cb8-14"><a href="#cb8-14" tabindex="-1"></a></span>
+<span id="cb8-15"><a href="#cb8-15" tabindex="-1"></a><span class="co"># New intervention, drug acquisition costs</span></span>
+<span id="cb8-16"><a href="#cb8-16" tabindex="-1"></a>with2_new_daqcost <span class="ot">&lt;-</span> <span class="fu">dynpv</span>(</span>
+<span id="cb8-17"><a href="#cb8-17" tabindex="-1"></a>    <span class="at">uptakes =</span> uptake_new,</span>
+<span id="cb8-18"><a href="#cb8-18" tabindex="-1"></a>    <span class="at">payoffs =</span> hemout_new<span class="sc">$</span>cost_daq_new_rup,</span>
+<span id="cb8-19"><a href="#cb8-19" tabindex="-1"></a>    <span class="at">horizon =</span> bi_horizon_wks,</span>
+<span id="cb8-20"><a href="#cb8-20" tabindex="-1"></a>    <span class="at">prices =</span> prices_dyn_new,</span>
+<span id="cb8-21"><a href="#cb8-21" tabindex="-1"></a>    <span class="at">discrate =</span> bi_discount</span>
+<span id="cb8-22"><a href="#cb8-22" tabindex="-1"></a>    )</span>
+<span id="cb8-23"><a href="#cb8-23" tabindex="-1"></a></span>
+<span id="cb8-24"><a href="#cb8-24" tabindex="-1"></a><span class="co"># New intervention, other costs</span></span>
+<span id="cb8-25"><a href="#cb8-25" tabindex="-1"></a>with2_new_othcost <span class="ot">&lt;-</span> with1_new_othcost</span>
+<span id="cb8-26"><a href="#cb8-26" tabindex="-1"></a></span>
+<span id="cb8-27"><a href="#cb8-27" tabindex="-1"></a><span class="co"># Total</span></span>
+<span id="cb8-28"><a href="#cb8-28" tabindex="-1"></a>budget_with2_soc <span class="ot">&lt;-</span> with2_soc_daqcost <span class="sc">+</span> with2_soc_othcost</span>
+<span id="cb8-29"><a href="#cb8-29" tabindex="-1"></a>budget_with2_new <span class="ot">&lt;-</span> with2_new_daqcost <span class="sc">+</span> with2_new_othcost</span>
+<span id="cb8-30"><a href="#cb8-30" tabindex="-1"></a>budget_with2 <span class="ot">&lt;-</span> budget_with2_soc <span class="sc">+</span> budget_with2_new</span>
+<span id="cb8-31"><a href="#cb8-31" tabindex="-1"></a><span class="co">#&gt; Warning in addprod(e1, e2, mult = 1): Uptake vectors differ in length</span></span></code></pre></div>
+<p>Notice that there is a similar warning as earlier. The budgetary
+costs in the world with the new intervention are $28,535,724, comprising
+$3,460,107 in respect of the costs of 103 patients being treated with
+the SoC, and $25,075,617 in respect of the costs of 419 patients being
+treated with the new treatment.</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a><span class="co"># Budget impact</span></span>
+<span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a>bi2_soc <span class="ot">&lt;-</span> budget_with2_soc <span class="sc">-</span> budget_wout2_soc</span>
+<span id="cb9-3"><a href="#cb9-3" tabindex="-1"></a><span class="co">#&gt; Warning in addprod(e1, e2, mult = -1): Uptake vectors differ in length</span></span>
+<span id="cb9-4"><a href="#cb9-4" tabindex="-1"></a>bi2_new <span class="ot">&lt;-</span> budget_with2_new</span>
+<span id="cb9-5"><a href="#cb9-5" tabindex="-1"></a>bi2 <span class="ot">&lt;-</span> budget_with2 <span class="sc">-</span> budget_wout2</span>
+<span id="cb9-6"><a href="#cb9-6" tabindex="-1"></a></span>
+<span id="cb9-7"><a href="#cb9-7" tabindex="-1"></a><span class="fu">summary</span>(bi2)</span>
+<span id="cb9-8"><a href="#cb9-8" tabindex="-1"></a><span class="co">#&gt; Summary of Dynamic Pricing and Uptake</span></span>
+<span id="cb9-9"><a href="#cb9-9" tabindex="-1"></a><span class="co">#&gt;      Number of cohorts:             261 </span></span>
+<span id="cb9-10"><a href="#cb9-10" tabindex="-1"></a><span class="co">#&gt;      Number of times:               1 </span></span>
+<span id="cb9-11"><a href="#cb9-11" tabindex="-1"></a><span class="co">#&gt;      Total uptake:                  0 </span></span>
+<span id="cb9-12"><a href="#cb9-12" tabindex="-1"></a><span class="co">#&gt;      Total present value:           17019592 </span></span>
+<span id="cb9-13"><a href="#cb9-13" tabindex="-1"></a><span class="co">#&gt;      Mean present value:            Inf</span></span></code></pre></div>
+<p>The total budget impact is $17,019,592, representing an increase of
+148%.</p>
+</div>
+<div id="summary" class="section level3">
+<h3>Summary</h3>
+<table>
+<caption>Budget Impact model results with and without dynamic drug
+pricing</caption>
+<thead>
+<tr class="header">
+<th align="left"></th>
+<th align="left"></th>
+<th>Static drug pricing</th>
+<th>Dynamic drug pricing</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">World without new intervention</td>
+<td align="left"></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td align="left"></td>
+<td align="left">Standard of Care</td>
+<td>12,923,366</td>
+<td>11,516,132</td>
+</tr>
+<tr class="odd">
+<td align="left"></td>
+<td align="left">New intervention</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td align="left"></td>
+<td align="left">Total</td>
+<td>12,923,366</td>
+<td>11,516,132</td>
+</tr>
+<tr class="odd">
+<td align="left">World with new intervention</td>
+<td align="left"></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td align="left"></td>
+<td align="left">Standard of Care</td>
+<td>3,508,178</td>
+<td>3,460,107</td>
+</tr>
+<tr class="odd">
+<td align="left"></td>
+<td align="left">New intervention</td>
+<td>23,456,610</td>
+<td>25,075,617</td>
+</tr>
+<tr class="even">
+<td align="left"></td>
+<td align="left">Total</td>
+<td>26,964,789</td>
+<td>25,075,617</td>
+</tr>
+<tr class="odd">
+<td align="left">Budget impact</td>
+<td align="left"></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td align="left"></td>
+<td align="left">Standard of Care</td>
+<td>-9,415,187</td>
+<td>-8,056,025</td>
+</tr>
+<tr class="odd">
+<td align="left"></td>
+<td align="left">New intervention</td>
+<td>23,456,610</td>
+<td>25,075,617</td>
+</tr>
+<tr class="even">
+<td align="left"></td>
+<td align="left">Absolute impact</td>
+<td>14,041,423</td>
+<td>17,019,592</td>
+</tr>
+<tr class="odd">
+<td align="left"></td>
+<td align="left">Relative impact (%)</td>
+<td>109%</td>
+<td>148%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="discussion" class="section level2">
+<h2>Discussion</h2>
+<ul>
+<li>In both cases, the budget impact is large, with budgetary costs more
+than doubling with the introduction of the new intervention, over the
+time horizon of interest (5 years).</li>
+<li>Dynamic pricing leads to greater anticipated costs of the new
+intervention and lower expected budgetary costs of the SoC, over the
+time horizon of interest. Accordingly, in this example, the budget
+impact is greater in the dynamic pricing scenario.</li>
+<li>Further stratification of the results, by intervention received,
+time period, cost component etc may reveal further insights. These are
+possible from the results calculated and presented by
+<code>dynamicpv::dynpv()</code> but not shown in this simple
+illustration.</li>
+</ul>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>
