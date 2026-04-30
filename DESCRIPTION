@@ -1,9 +1,9 @@
 Package: dynamicpv
 Title: Evaluates Present Values and Health Economic Models with Dynamic
         Pricing and Uptake
-Version: 0.4.1
+Version: 0.4.2
 Authors@R: c(
-    person("Dominic", "Muston", , "dominic.muston@msd.com", role = c("aut", "cre"),
+    person("Dominic", "Muston", , "dom.muston@gmail.com", role = c("aut", "cre"),
            comment = c(ORCID = "0000-0003-4876-7940")),
     person("John", "Blischak", role = c("ctb"),
            comment = c(ORCID = "0000-0003-2634-9879")),
@@ -17,18 +17,18 @@ BugReports: https://github.com/MSDLLCpapers/dynamicpv/issues
 Encoding: UTF-8
 RoxygenNote: 7.3.3
 Depends: R (>= 4.1.0)
-Imports: dplyr, readr, rlang, tidyr
-Suggests: flexsurv, ggplot2, heemod, knitr, lubridate, purrr,
-        rmarkdown, scales, testthat (>= 3.0.0), usethis
+Imports: dplyr, heemod, readr, rlang, tidyr
+Suggests: flexsurv, ggplot2, knitr, lubridate, purrr, rmarkdown,
+        scales, testthat (>= 3.0.0), usethis
 Config/testthat/edition: 3
 LazyData: true
 VignetteBuilder: knitr
 NeedsCompilation: no
-Packaged: 2026-01-10 23:19:25 UTC; dom
+Packaged: 2026-04-29 21:53:42 UTC; dom
 Author: Dominic Muston [aut, cre] (ORCID:
     <https://orcid.org/0000-0003-4876-7940>),
   John Blischak [ctb] (ORCID: <https://orcid.org/0000-0003-2634-9879>),
   Merck & Co., Inc., Rahway, NJ, USA and its affiliates [cph, fnd]
-Maintainer: Dominic Muston <dominic.muston@msd.com>
+Maintainer: Dominic Muston <dom.muston@gmail.com>
 Repository: CRAN
-Date/Publication: 2026-01-15 18:00:19 UTC
+Date/Publication: 2026-04-30 08:30:31 UTC

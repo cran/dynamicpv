@@ -325,32 +325,16 @@ wout1_soc_othcost <- dynpv(
     )
 
 # Total budgetary costs
-budget_wout1 <- budget_wout1_soc <- wout1_soc_daqcost + wout1_soc_othcost
+budget_wout1_soc <- wout1_soc_daqcost + wout1_soc_othcost
+budget_wout1_new <- 0
+budget_wout1 <- budget_wout1_soc
 
 ## ----bim_with1----------------------------------------------------------------
-# World with
-
-# SoC, drug acquisition costs
-with1_soc_daqcost <- dynpv(
-    uptakes = uptake_soc,
-    payoffs = hemout_soc$cost_daq_soc_rup,
-    horizon = bi_horizon_wks,
-    prices = prices_static,
-    discrate = bi_discount
-    )
-
-# SoC, other costs
-with1_soc_othcost <- dynpv(
-    uptakes = uptake_soc,
-    payoffs = hemout_soc$cost_nondaq_rup,
-    horizon = bi_horizon_wks,
-    prices = prices_static,
-    discrate = bi_discount
-    )
+# World with: SoC are zero
 
 # New intervention, drug acquisition costs
 with1_new_daqcost <- dynpv(
-    uptakes = uptake_new,
+    uptakes = newly_eligible,
     payoffs = hemout_new$cost_daq_new_rup,
     horizon = bi_horizon_wks,
     prices = prices_static,
@@ -359,7 +343,7 @@ with1_new_daqcost <- dynpv(
 
 # New intervention, other costs
 with1_new_othcost <- dynpv(
-    uptakes = uptake_new,
+    uptakes = newly_eligible,
     payoffs = hemout_new$cost_nondaq_rup,
     horizon = bi_horizon_wks,
     prices = prices_static,
@@ -367,23 +351,13 @@ with1_new_othcost <- dynpv(
     )
 
 # Total
-budget_with1_soc <- with1_soc_daqcost + with1_soc_othcost
+budget_with1_soc <- 0
 budget_with1_new <- with1_new_daqcost + with1_new_othcost
-budget_with1 <- budget_with1_soc + budget_with1_new
-
-## ----warnlength---------------------------------------------------------------
-# The uptake vector for the new intervention is long
-length(trim_vec(uptake_new))
-
-# The uptake vector for the SoC is short, once trimmed of excess zeros
-length(trim_vec(uptake_soc))
+budget_with1 <- budget_with1_new
 
 ## ----bim_iwith1---------------------------------------------------------------
 # Budget impact
-bi1_soc <- budget_with1_soc - budget_wout1_soc
-bi1_new <- budget_with1_new
 bi1 <- budget_with1 - budget_wout1
-
 summary(bi1)
 
 ## ----bim_wout2----------------------------------------------------------------
@@ -398,30 +372,20 @@ wout2_soc_daqcost <- dynpv(
     discrate = bi_discount
     )
 
-# SoC, other costs - unchanged from static calculations
+# SoC, other costs
 wout2_soc_othcost <- wout1_soc_othcost
 
 # Total budgetary costs
-budget_wout2 <- budget_wout2_soc <- wout2_soc_daqcost + wout2_soc_othcost
+budget_wout2_soc <- wout2_soc_daqcost + wout2_soc_othcost
+budget_wout2_new <- 0
+budget_wout2 <- budget_wout2_soc
 
 ## ----bim_with2----------------------------------------------------------------
-# World with
-
-# SoC, drug acquisition costs
-with2_soc_daqcost <- dynpv(
-    uptakes = uptake_soc,
-    payoffs = hemout_soc$cost_daq_soc_rup,
-    horizon = bi_horizon_wks,
-    prices = prices_dyn_soc,
-    discrate = bi_discount
-    )
-
-# SoC, other costs
-with2_soc_othcost <- with1_soc_othcost
+# World with: SoC are zero
 
 # New intervention, drug acquisition costs
 with2_new_daqcost <- dynpv(
-    uptakes = uptake_new,
+    uptakes = newly_eligible,
     payoffs = hemout_new$cost_daq_new_rup,
     horizon = bi_horizon_wks,
     prices = prices_dyn_new,
@@ -432,15 +396,138 @@ with2_new_daqcost <- dynpv(
 with2_new_othcost <- with1_new_othcost
 
 # Total
-budget_with2_soc <- with2_soc_daqcost + with2_soc_othcost
+budget_with2_soc <- 0
 budget_with2_new <- with2_new_daqcost + with2_new_othcost
-budget_with2 <- budget_with2_soc + budget_with2_new
+budget_with2 <- budget_with2_new
 
 ## ----bim_iwith2---------------------------------------------------------------
 # Budget impact
-bi2_soc <- budget_with2_soc - budget_wout2_soc
-bi2_new <- budget_with2_new
 bi2 <- budget_with2 - budget_wout2
-
 summary(bi2)
+
+## ----bim_wout3----------------------------------------------------------------
+# World without new intervention
+# SoC, drug acquisition costs
+wout3_soc_daqcost <- wout1_soc_daqcost
+# SoC, other costs
+wout3_soc_othcost <- wout1_soc_othcost
+# Total budgetary costs
+budget_wout3 <- budget_wout3_soc <- wout3_soc_daqcost + wout3_soc_othcost
+
+## ----bim_with3----------------------------------------------------------------
+# World with
+
+# SoC, drug acquisition costs
+with3_soc_daqcost <- dynpv(
+    uptakes = uptake_soc,
+    payoffs = hemout_soc$cost_daq_soc_rup,
+    horizon = bi_horizon_wks,
+    prices = prices_static,
+    discrate = bi_discount
+    )
+
+# SoC, other costs
+with3_soc_othcost <- dynpv(
+    uptakes = uptake_soc,
+    payoffs = hemout_soc$cost_nondaq_rup,
+    horizon = bi_horizon_wks,
+    prices = prices_static,
+    discrate = bi_discount
+    )
+
+# New intervention, drug acquisition costs
+with3_new_daqcost <- dynpv(
+    uptakes = uptake_new,
+    payoffs = hemout_new$cost_daq_new_rup,
+    horizon = bi_horizon_wks,
+    prices = prices_static,
+    discrate = bi_discount
+    )
+
+# New intervention, other costs
+with3_new_othcost <- dynpv(
+    uptakes = uptake_new,
+    payoffs = hemout_new$cost_nondaq_rup,
+    horizon = bi_horizon_wks,
+    prices = prices_static,
+    discrate = bi_discount
+    )
+
+# Total
+budget_with3_soc <- with3_soc_daqcost + with3_soc_othcost
+budget_with3_new <- with3_new_daqcost + with3_new_othcost
+budget_with3 <- budget_with3_soc + budget_with3_new
+
+## ----warnlength---------------------------------------------------------------
+# The uptake vector for the new intervention is long
+length(trim_vec(uptake_new))
+
+# The uptake vector for the SoC is short, once trimmed of excess zeros
+length(trim_vec(uptake_soc))
+
+## ----bim_iwith3---------------------------------------------------------------
+# Budget impact
+bi3_soc <- budget_with3_soc - budget_wout3_soc
+bi3_new <- budget_with3_new
+bi3 <- budget_with3 - budget_wout3
+
+summary(bi3)
+
+## ----bim_wout4----------------------------------------------------------------
+# World without new intervention
+
+# SoC, drug acquisition costs
+wout4_soc_daqcost <- dynpv(
+    uptakes = newly_eligible,
+    payoffs = hemout_soc$cost_daq_soc_rup,
+    horizon = bi_horizon_wks,
+    prices = prices_dyn_soc,
+    discrate = bi_discount
+    )
+
+# SoC, other costs - unchanged from static calculations
+wout4_soc_othcost <- wout3_soc_othcost
+
+# Total budgetary costs
+budget_wout4 <- budget_wout4_soc <- wout4_soc_daqcost + wout4_soc_othcost
+
+## ----bim_with4----------------------------------------------------------------
+# World with
+
+# SoC, drug acquisition costs
+with4_soc_daqcost <- dynpv(
+    uptakes = uptake_soc,
+    payoffs = hemout_soc$cost_daq_soc_rup,
+    horizon = bi_horizon_wks,
+    prices = prices_dyn_soc,
+    discrate = bi_discount
+    )
+
+# SoC, other costs
+with4_soc_othcost <- with3_soc_othcost
+
+# New intervention, drug acquisition costs
+with4_new_daqcost <- dynpv(
+    uptakes = uptake_new,
+    payoffs = hemout_new$cost_daq_new_rup,
+    horizon = bi_horizon_wks,
+    prices = prices_dyn_new,
+    discrate = bi_discount
+    )
+
+# New intervention, other costs
+with4_new_othcost <- with3_new_othcost
+
+# Total
+budget_with4_soc <- with4_soc_daqcost + with4_soc_othcost
+budget_with4_new <- with4_new_daqcost + with4_new_othcost
+budget_with4 <- budget_with4_soc + budget_with4_new
+
+## ----bim_iwith4---------------------------------------------------------------
+# Budget impact
+bi4_soc <- budget_with4_soc - budget_wout4_soc
+bi4_new <- budget_with4_new
+bi4 <- budget_with4 - budget_wout4
+
+summary(bi4)
 
